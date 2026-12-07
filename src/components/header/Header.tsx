@@ -1,166 +1,181 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import * as tw from "./Header.styles";
-import { DownIcon, UpIcon } from "../ui/icons/CommonIcons";
-import { roboto } from "@/utils/font";
-import WeHubHoverMenu from "./WeHubHoverMenu";
+/**
+ * 상단 헤더 — 노션 헤더 실측값을 따른다.
+ *  - 높이 64px, 흰 배경, 스크롤하면 1px 아래선
+ *  - 왼쪽 메뉴: 14px/500, 좌우 12px 여백, 높이 44px, 8px 라운드, 올리면 옅은 회색
+ *  - 가운데 로고, 오른쪽 보조 링크 + 작은 파란 버튼(높이 28px)
+ *  - "포트폴리오"는 노션처럼 화면 폭 메가 메뉴로 펼친다
+ */
 
-// Header 컴포넌트
+const PRODUCTS = [
+    { t: "PROVE Lite", d: "자가 설문 심리지표 평가", href: "/portfolio/provelite" },
+    { t: "Minds. NAVI", d: "정신건강 분석평가 의료기기", href: "/portfolio/mindsnavi" },
+    { t: "Minds. NAVI AI", d: "클라우드형 AI 판정 SaMD", href: "/portfolio/mnai" },
+    { t: "CHEEU. Forest N", d: "폐쇄망 설치형 VR 훈련 SaMD", href: "/portfolio/cheeu" },
+];
+
+const FIELDS = [
+    { t: "의료기기 사이버보안", href: "/portfolio/medsec" },
+    { t: "전체 포트폴리오", href: "/portfolio" },
+];
+
+const RESOURCES = [
+    { t: "기술 글", href: "/post" },
+    { t: "개발 기록", href: "/dev" },
+    { t: "알고리즘 연습", href: "/prac" },
+];
+
+const NAV = [
+    { t: "글", href: "/post" },
+    { t: "개발 기록", href: "/dev" },
+    { t: "소개", href: "/me" },
+];
+
+const navItem = "flex h-11 items-center rounded-lg px-3 text-[14px] font-medium text-black/95 transition-colors hover:bg-black/[0.04]";
+
+function MegaMenu() {
+    return (
+        <div className="absolute left-0 top-full w-full border-b border-[#e9e9e7] bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+            <div className="mx-auto grid max-w-[1080px] grid-cols-[2fr_1fr_1fr] gap-10 px-6 pb-10 pt-6">
+                <div>
+                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">제품</p>
+                    <div className="grid grid-cols-2 gap-1">
+                        {PRODUCTS.map((p) => (
+                            <a key={p.href} href={p.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/[0.04]">
+                                <span className="text-[20px] font-semibold tracking-[-0.02em] text-black/95">{p.t}</span>
+                                <span className="text-[13px] text-gray-500">{p.d}</span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+                <div>
+                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">전문 분야</p>
+                    {FIELDS.map((f) => (
+                        <a key={f.href} href={f.href} className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/90 hover:bg-black/[0.04]">
+                            {f.t}
+                        </a>
+                    ))}
+                </div>
+                <div>
+                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">자료</p>
+                    {RESOURCES.map((r) => (
+                        <a key={r.href} href={r.href} className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/90 hover:bg-black/[0.04]">
+                            {r.t}
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export default function Header() {
     const pathname = usePathname();
     const [scrolled, setScrolled] = useState(false);
-    
-    const [isMenuOpenInternal, setIsMenuOpenInternal] = useState(false);
-    const [isMenuClicked, setIsMenuClicked] = useState(false);
-    const [mobileNavOpen, setMobileNavOpen] = useState(false); // 모바일 햄버거 메뉴
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    // 경로 이동 시 모바일 메뉴 닫기
     useEffect(() => {
-        setMobileNavOpen(false);
+        setMobileOpen(false);
+        setMenuOpen(false);
     }, [pathname]);
-    
-    // ⭐ TimeOut ID를 저장할 ref (렌더링에 영향을 주지 않음)
-    const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-    // 최종적으로 메뉴가 열려 있어야 하는 상태
-    const isMenuOpen = isMenuOpenInternal || isMenuClicked; 
-    
-    const handleWeHubClick = () => {
-        // 클릭 시 호버 상태는 비활성화하고, 클릭 고정 상태를 토글합니다.
-        setIsMenuClicked(prev => !prev);
-    };
-    
-    // ⭐ 마우스 영역 진입 핸들러: 타이머를 즉시 취소하고 메뉴를 M
-    const handleMouseEnterWeHubArea = () => { 
-        // 닫기 타이머가 작동 중이면 취소합니다.
-        if (leaveTimeoutRef.current) {
-            clearTimeout(leaveTimeoutRef.current);
-            leaveTimeoutRef.current = null;
-        }
-        setIsMenuOpenInternal(true);
-    };
-    
-    // ⭐ 마우스 영역 이탈 핸들러: 닫기 명령을 200ms 지연시킴
-    const handleMouseLeaveWeHubArea = () => { 
-        if (!isMenuClicked) {
-            // 200ms 후에 메뉴를 닫도록 타이머를 설정합니다.
-            leaveTimeoutRef.current = setTimeout(() => {
-                 setIsMenuOpenInternal(false);
-                 leaveTimeoutRef.current = null;
-            }, 200); // 200ms는 마우스 이동 속도에 적절한 값입니다.
-        }
-    };
-
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
-            // 스크롤 발생 시 클릭으로 고정된 메뉴를 닫습니다.
-            if (isMenuClicked) setIsMenuClicked(false);
-        };
+        const onScroll = () => setScrolled(window.scrollY > 10);
+        onScroll();
+        window.addEventListener("scroll", onScroll);
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-        window.addEventListener("scroll", handleScroll);
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-            // 컴포넌트 언마운트 시 타이머 정리
-            if (leaveTimeoutRef.current) {
-                clearTimeout(leaveTimeoutRef.current);
-            }
-        };
-    }, [isMenuClicked]);
-    
     if (pathname.startsWith("/post") || pathname.startsWith("/newpage")) return null;
 
-    const validPaths = ["/dev", "/prac"];
-    const headerLayout = validPaths.some((path) => pathname.startsWith(path));
-
-    const navItems = [
-        { p: "POST", path: "/post" },
-        { p: "PRAC", path: "/prac" },
-        { p: "ME", path: "/me" },
-        { p: "GITHUB", path: "https://github.com/weaall" },
-        { p: "DEV", path: "/dev" },
-        { p: "PORTFOLIO", path: "/portfolio" },
-    ];
-
+    // 메뉴와 버튼 사이를 지날 때 깜빡이지 않게 닫기를 살짝 늦춘다
+    const open = () => {
+        if (closeTimer.current) clearTimeout(closeTimer.current);
+        setMenuOpen(true);
+    };
+    const close = () => {
+        closeTimer.current = setTimeout(() => setMenuOpen(false), 150);
+    };
 
     return (
-        <tw.Container 
-            $state={headerLayout} 
-            $scrolled={scrolled}
+        <header
+            className={`fixed left-0 top-0 z-50 w-full bg-white transition-shadow ${scrolled || menuOpen ? "shadow-[0_1px_0_0_#e9e9e7]" : ""}`}
+            onMouseLeave={close}
         >
-            <tw.LogoWrap>
-                <tw.LogoBtn onClick={() => { window.location.href = "/"; }}>
-                    <tw.Svg alt="" src={"../../assets/weaall-ui.png"} />
-                </tw.LogoBtn>
-            </tw.LogoWrap>
-
-            <tw.NavWrap className={roboto.className}>
-                <tw.Nav>
-                    {/* 1. WeHub 버튼 래퍼 */}
-                    <div 
-                        className="relative h-full flex items-center" 
-                        onMouseEnter={handleMouseEnterWeHubArea} // 들어오면 타이머 취소 및 메뉴 M
-                        onMouseLeave={handleMouseLeaveWeHubArea} // 나가면 200ms 딜레이 후 끔
+            <div className="relative grid h-16 grid-cols-[1fr_auto_1fr] items-center px-6 m:px-4">
+                <nav className="flex items-center gap-0.5 m:hidden" aria-label="주 메뉴">
+                    <button
+                        className={`${navItem} gap-1 ${menuOpen ? "bg-black/[0.04]" : ""}`}
+                        onMouseEnter={open}
+                        onClick={() => setMenuOpen((v) => !v)}
+                        aria-expanded={menuOpen}
                     >
-                        <button 
-                            className={`text-sm flex font-medium rounded px-3 py-1.5 items-center justify-center 
-                                        ${isMenuOpen ? 'bg-gray-100' : 'bg-white hover:bg-gray-100'}`}
-                            onClick={handleWeHubClick}
-                        >
-                            WeHub
-                            <div className="w-[14px] h-[14px] ml-2">
-                                {isMenuOpen ? <UpIcon /> : <DownIcon />}
-                            </div>
-                        </button>
-                    </div> 
-
-                    {navItems.map((item, index) => (
-                        <tw.NavDirectP key={index} href={`${item.path}`}>
-                            {item.p}
-                        </tw.NavDirectP>
+                        포트폴리오
+                        <svg width="12" height="12" viewBox="0 0 12 12" className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} aria-hidden>
+                            <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </button>
+                    {NAV.map((n) => (
+                        <a key={n.href} href={n.href} className={navItem} onMouseEnter={close}>
+                            {n.t}
+                        </a>
                     ))}
-                </tw.Nav>
-            </tw.NavWrap>
+                </nav>
 
-            {/* 우측 컬럼: 데스크탑은 스페이서, 모바일은 햄버거 버튼 */}
-            <tw.RearWrap>
-                <button
-                    className="hidden m:flex h-9 w-9 items-center justify-center rounded-md hover:bg-gray-100"
-                    aria-label="메뉴 열기"
-                    onClick={() => setMobileNavOpen((v) => !v)}
-                >
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                        {mobileNavOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                    </svg>
-                </button>
-            </tw.RearWrap>
+                <a href="/" className="col-start-2 flex h-10 w-10 items-center justify-center m:col-start-1 m:justify-self-start" aria-label="홈">
+                    <img className="h-8 w-8" src="/assets/weaall-ui.png" alt="" />
+                </a>
 
-            {/* 2. 메뉴 렌더링 래퍼 */}
-            {isMenuOpen && (
-                <div
-                    // 메뉴 자체에 마우스가 들어오면 다시 onMouseEnter를 발생시켜 타이머를 취소합니다.
-                    onMouseEnter={handleMouseEnterWeHubArea}
-                    onMouseLeave={handleMouseLeaveWeHubArea}
-                >
-                    <WeHubHoverMenu />
+                <div className="col-start-3 flex items-center justify-end gap-1">
+                    <a href="https://github.com/weaall" target="_blank" rel="noopener noreferrer" className={`${navItem} m:hidden`}>
+                        GitHub
+                    </a>
+                    <a href="/portfolio" className="ml-2 flex h-7 items-center rounded-lg bg-[#0075de] px-3 text-[14px] font-medium text-white transition-colors hover:bg-[#005bab] m:ml-0 m:mr-1">
+                        포트폴리오 보기
+                    </a>
+                    <button
+                        className="hidden h-10 w-10 items-center justify-center rounded-lg hover:bg-black/[0.04] m:flex"
+                        aria-label={mobileOpen ? "메뉴 닫기" : "메뉴 열기"}
+                        aria-expanded={mobileOpen}
+                        onClick={() => setMobileOpen((v) => !v)}
+                    >
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                            {mobileOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            {menuOpen && (
+                <div className="m:hidden" onMouseEnter={open}>
+                    <MegaMenu />
                 </div>
             )}
 
-            {/* 모바일 드롭다운 메뉴 */}
-            {mobileNavOpen && (
-                <div className="hidden m:flex absolute left-0 top-full w-full flex-col border-b border-gray-200 bg-white py-2 shadow-lg animate-fadeIn">
-                    {navItems.map((item, i) => (
-                        <tw.NavDirectP key={i} href={item.path} className="mx-2 my-0.5 px-4 py-3 text-base">
-                            {item.p}
-                        </tw.NavDirectP>
+            {mobileOpen && (
+                <div className="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-[#e9e9e7] bg-white px-4 pb-6 m:block">
+                    <p className="px-3 pb-1 pt-3 text-[13px] font-medium text-gray-400">제품</p>
+                    {PRODUCTS.map((p) => (
+                        <a key={p.href} href={p.href} className="block rounded-lg px-3 py-2.5 text-[17px] font-semibold text-black/95 active:bg-black/[0.04]">
+                            {p.t}
+                        </a>
                     ))}
+                    <p className="px-3 pb-1 pt-4 text-[13px] font-medium text-gray-400">더 보기</p>
+                    {[...FIELDS, ...RESOURCES, { t: "소개", href: "/me" }, { t: "GitHub", href: "https://github.com/weaall" }].map((r) => (
+                        <a key={r.t} href={r.href} className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-black/90 active:bg-black/[0.04]">
+                            {r.t}
+                        </a>
+                    ))}
+                    <a href="/portfolio" className="mt-4 flex h-11 items-center justify-center rounded-lg bg-[#0075de] text-[15px] font-medium text-white">
+                        포트폴리오 보기
+                    </a>
                 </div>
             )}
-
-        </tw.Container>
+        </header>
     );
 }

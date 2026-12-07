@@ -25,7 +25,7 @@ export function OverviewCard({
     onClick?: () => void;
 }) {
     return (
-        <div onClick={onClick} className="h-[22rem] bg-[#f6f5f4] rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
+        <div onClick={onClick} className="h-[22rem] bg-[#f6f5f4] rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
             <div className="w-full h-1/2 flex flex-col p-8">
                 <div className="w-8 h-8 mb-2">
                     <Icon color={color} />

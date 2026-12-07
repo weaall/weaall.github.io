@@ -1,103 +1,74 @@
 "use client";
 
-import { roboto } from "@/utils/font";
 import { usePathname } from "next/navigation";
+import { InstagramLogo } from "../ui/icons/BrandLogos";
 
-import * as tw from "./Footer.styles";
-import { InstagramLogo, LinkedInLogo, MetaLogo, XLogo, YoutubeLogo } from "../ui/icons/BrandLogos";
+/** 노션 푸터 구조 — 왼쪽 로고·소셜, 오른쪽 링크 열, 맨 아래 저작권 줄 */
+const COLUMNS = [
+    {
+        title: "포트폴리오",
+        links: [
+            { label: "PROVE Lite", href: "/portfolio/provelite" },
+            { label: "Minds. NAVI", href: "/portfolio/mindsnavi" },
+            { label: "Minds. NAVI AI", href: "/portfolio/mnai" },
+            { label: "CHEEU. Forest N", href: "/portfolio/cheeu" },
+            { label: "의료기기 사이버보안", href: "/portfolio/medsec" },
+        ],
+    },
+    {
+        title: "기록",
+        links: [
+            { label: "글", href: "/post" },
+            { label: "개발 기록", href: "/dev" },
+            { label: "연습장", href: "/prac" },
+        ],
+    },
+    {
+        title: "소개",
+        links: [
+            { label: "WeHub 소개", href: "/me" },
+            { label: "GitHub", href: "https://github.com/weaall" },
+        ],
+    },
+];
 
 export default function Footer() {
     const pathname = usePathname();
-
     if (pathname.startsWith("/post")) return null;
+
     return (
-        <tw.Container>
-            <tw.FooterWrap>
-                <tw.LeftWrap className={roboto.className}>
-                    <div className="flex">
-                        <tw.LogoSvg alt="" src={"../../assets/weaall-ui.png"} />
-                        <label className="pl-2 text-black text-[1.8rem] font-medium my-auto">WeHub</label>
-                    </div>
-                    <div className="flex gap-1 mt-6">
-                        <a href="https://www.instagram.com/wea_all/"
-                            className="w-8 h-8 p-1.5 rounded-lg bg-transparent hover:bg-gray-200 opacity-60 hover:opacity-100 transition-all duration-300"
-                        >
+        <footer className="w-full border-t border-[#e9e9e7] bg-white">
+            <div className="mx-auto flex max-w-[1184px] justify-between gap-12 px-6 pb-16 pt-16 m:flex-col m:gap-10 m:px-4 m:pt-12">
+                <div className="flex flex-col">
+                    <a href="/" className="flex items-center gap-2">
+                        <img className="h-8 w-8" src="/assets/weaall-ui.png" alt="" />
+                        <span className="text-[1.5rem] font-semibold tracking-[-0.03em] text-[#191918]">WeHub</span>
+                    </a>
+                    <p className="mt-4 max-w-[16rem] break-keep text-[14px] leading-relaxed text-[#5f5e5b]">의료기기 SaMD의 설계 · 보안 · 인허가 기록</p>
+                    <div className="mt-5 flex gap-1">
+                        <a href="https://github.com/weaall" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-lg p-1.5 opacity-60 transition hover:bg-[#f1f1ef] hover:opacity-100">
+                            <img className="h-5 w-5" src="/assets/footer/github.png" alt="" />
+                        </a>
+                        <a href="https://www.instagram.com/wea_all/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="h-8 w-8 rounded-lg p-1.5 opacity-60 transition hover:bg-[#f1f1ef] hover:opacity-100">
                             <InstagramLogo color="#000" />
                         </a>
-                        <a href="/"
-                            className="w-8 h-8 p-[6px] rounded-lg 
-                   bg-transparent hover:bg-gray-200 
-                   opacity-60 hover:opacity-100 
-                   transition-all duration-300"
-                        >
-                            <YoutubeLogo color="#000" />
-                        </a>
-                        <a href="/"
-                            className="w-8 h-8 p-1 rounded-lg 
-                   bg-transparent hover:bg-gray-200 
-                   opacity-60 hover:opacity-100 
-                   transition-all duration-300"
-                        >
-                            <LinkedInLogo color="#000" />
-                        </a>
-                        <a href="/"
-                            className="w-8 h-8 p-1.5 rounded-lg 
-                   bg-transparent hover:bg-gray-200 
-                   opacity-60 hover:opacity-100 
-                   transition-all duration-300"
-                        >
-                            <MetaLogo color="#000" />
-                        </a>
-                        <a href="/"
-                            className="w-8 h-8 p-1.5 rounded-lg 
-                   bg-transparent hover:bg-gray-200 
-                   opacity-60 hover:opacity-100 
-                   transition-all duration-300"
-                        >
-                            <XLogo color="#000" />
-                        </a>
                     </div>
-                    <div className="flex mt-16">
-                        <button className="py-1 px-2 border rounded-lg">한국어</button>
-                    </div>
-                </tw.LeftWrap>
+                </div>
 
-                <tw.RightWrap className={roboto.className}>
-                    <tw.ColWrap>
-                        <tw.TopLabel>소개</tw.TopLabel>
-                        <tw.Index href="/me">WeHub 소개</tw.Index>
-                        <tw.Index href="/me">보안</tw.Index>
-                        <tw.Index href="/me">서비스 상태</tw.Index>
-                        <tw.Index href="/me">이용약관 및 개인정보 보호 정책</tw.Index>
-                        <tw.Index href="/me">개인정보 보호 권한</tw.Index>
-                    </tw.ColWrap>
-                    <tw.ColWrap>
-                        <tw.TopLabel>포트폴리오</tw.TopLabel>
-                        <tw.Index href="/prac">WeHub</tw.Index>
-                        <tw.Index href="/portfolio/provelite">PROVE Lite</tw.Index>
-                        <tw.Index href="/portfolio/mindsnavi">Minds. NAVI</tw.Index>
-                        <tw.Index href="/portfolio/mnai">Minds. NAVI AI</tw.Index>
-                        <tw.Index href="/portfolio/cheeu">CHEEU. Forest N</tw.Index>
-                        <tw.Index href="/portfolio/medsec">의료기기 사이버보안</tw.Index>
-                    </tw.ColWrap>
-                    <tw.ColWrap>
-                        <tw.TopLabel>자료</tw.TopLabel>
-                        <tw.Index href="https://travelo.store/">Web</tw.Index>
-                        <tw.Index href="/dev/intro">Dev</tw.Index>
-                    </tw.ColWrap>
-                    <tw.ColWrap>
-                        <tw.TopLabel>용도별</tw.TopLabel>
-                        <tw.Index href="https://travelo.store/">Web</tw.Index>
-                        <tw.Index href="/dev/intro">Dev</tw.Index>
-                    </tw.ColWrap>
-                </tw.RightWrap>
-            </tw.FooterWrap>
-
-            <tw.NavWrap>
-                <tw.NavBtn className="w-9 h-9" href="https://github.com/weaall" target="_blank" rel="noopener noreferrer">
-                    <tw.NavImg alt="" src={"../../assets/footer/github.png"} />
-                </tw.NavBtn>
-            </tw.NavWrap>
-        </tw.Container>
+                <nav className="grid grid-cols-3 gap-x-16 gap-y-8 m:grid-cols-2 m:gap-x-8">
+                    {COLUMNS.map((col) => (
+                        <div key={col.title} className="flex flex-col gap-2.5">
+                            <p className="mb-1 text-[14px] font-semibold text-[#191918]">{col.title}</p>
+                            {col.links.map((l) => (
+                                <a key={l.label} href={l.href} className="text-[14px] text-[#5f5e5b] transition-colors hover:text-[#191918]" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                                    {l.label}
+                                </a>
+                            ))}
+                        </div>
+                    ))}
+                </nav>
+            </div>
+            <div className="mx-auto max-w-[1184px] border-t border-[#f1f1ef] px-6 py-6 text-[13px] text-gray-400 m:px-4">© {new Date().getFullYear()} weaall · 제품 저작권은 각 제조사에 있습니다.</div>
+        </footer>
     );
 }

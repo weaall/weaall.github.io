@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { PortfolioListBanner } from "@/features/portfolio/components";
-import PortfolioBanner from "@/components/banner/PortfolioBanner";
+import MainBanner from "@/components/banner/MainBanner";
 import { getBaseMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = getBaseMetadata({
@@ -12,11 +12,11 @@ export const metadata: Metadata = getBaseMetadata({
 export default function PortfolioPage() {
   return (
     <div>
-                <div className="max-w-[1080px] mx-auto m:px-4 pt-40 pb-20 flex flex-col gap-12">
-                    <PortfolioBanner />
+                <div className="max-w-[1080px] mx-auto px-6 m:px-4 pt-40 pb-20 m:pt-28 flex flex-col gap-12">
+                    <MainBanner />
                 </div>
-                <div className="w-full bg-[#f6f5f4]">
-                    <div className="max-w-[1080px] mx-auto m:px-4 pt-12 pb-20">
+                <div id="portfolio" className="w-full scroll-mt-16 bg-[#f6f5f4]">
+                    <div className="max-w-[1080px] mx-auto px-6 m:px-4 pt-16 pb-24">
                     <PortfolioListBanner />
                     </div>
                 </div>

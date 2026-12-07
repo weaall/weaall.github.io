@@ -24,3 +24,5 @@ export { SectionTitle } from "./SectionTitle";
 export { StepFlow } from "./StepFlow";
 export { TaskCard } from "./TaskCard";
 export { tone } from "./tokens";
+export { ProductHero } from "./ProductHero";
+export { FeatureRow } from "./FeatureRow";

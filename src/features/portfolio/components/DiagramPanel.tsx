@@ -19,7 +19,7 @@ export function DiagramPanel({
     className?: string;
 }) {
     return (
-        <div className={`w-full bg-[#f6f5f4] rounded-2xl flex flex-col border-2 border-transparent overflow-hidden ${className}`}>
+        <div className={`w-full bg-[#f6f5f4] rounded-xl flex flex-col border-2 border-transparent overflow-hidden ${className}`}>
             {title && (
                 <div className="w-full flex flex-col p-8 pb-4">
                     <h3 className="text-lg font-bold text-[#191918] break-keep">{title}</h3>

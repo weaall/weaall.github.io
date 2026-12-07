@@ -29,7 +29,7 @@ export function ScreenSwitcher({ shots, color, interval = 2000 }: { shots: { src
 
     return (
         <div className="grid grid-cols-4 gap-6 m:grid-cols-1" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-            <div className="col-span-3 rounded-2xl overflow-hidden pl-8 pt-8 m:col-span-1 m:pl-4 m:pt-4" style={{ background: tone.card }}>
+            <div className="col-span-3 rounded-xl overflow-hidden pl-8 pt-8 m:col-span-1 m:pl-4 m:pt-4" style={{ background: tone.card }}>
                 <div
                     className="relative w-full rounded-tl-xl overflow-hidden shadow-lg border-2 border-b-0 border-r-0"
                     style={{ borderColor: tone.panelBorder, background: tone.panel }}
@@ -56,7 +56,7 @@ export function ScreenSwitcher({ shots, color, interval = 2000 }: { shots: { src
                             <button
                                 key={s.src}
                                 type="button"
-                                className="flex-1 min-h-0 flex flex-col gap-2 rounded-2xl overflow-hidden pl-4 pt-4 text-left border-2 transition-colors cursor-pointer"
+                                className="flex-1 min-h-0 flex flex-col gap-2 rounded-xl overflow-hidden pl-4 pt-4 text-left border-2 transition-colors cursor-pointer"
                                 style={{ background: tone.card, borderColor: on ? color : "transparent" }}
                                 onMouseEnter={() => setActive(i)}
                                 onClick={() => setActive(i)}

@@ -31,7 +31,17 @@ export const DUTIES = [
     },
 ] as const;
 
-/** 관련 프로젝트 카드. color 는 제품 브랜드 색. */
+/** IEC 62443-4-2 6개 영역과 항목 수(합 35) */
+export const AREAS = [
+    { k: "IA", t: "식별·인증", n: 8 },
+    { k: "UC", t: "사용 통제", n: 7 },
+    { k: "SI", t: "시스템 무결성", n: 11 },
+    { k: "DC", t: "데이터 기밀성", n: 3 },
+    { k: "TRE", t: "적시 대응", n: 1 },
+    { k: "RA", t: "자원 가용성", n: 5 },
+] as const;
+
+/** 관련 프로젝트 카드. color 는 제품 브랜드 색. score 는 35개 중 적용 항목 수. */
 export const CASES = [
     {
         href: "/post/varabom-ce-security",
@@ -39,6 +49,7 @@ export const CASES = [
         title: "바라봄 CE",
         desc: "폐쇄망 PC 설치형 SaMD. 인증·감사로그·암호화·업데이트 절차를 설계 단계부터 직접 구현하고 시험성적서로 검증.",
         applied: "35개 중 29개 적용",
+        score: 29,
         status: "임상시험 허가",
         done: true,
         mark: "/assets/posts/varabom/icon.ico",
@@ -53,6 +64,7 @@ export const CASES = [
         title: "치유포레스트",
         desc: "폐쇄망 범용 PC 설치형 SaMD. 인증·무결성·암호화·백업·복구를 자체 구현하고 시험성적서로 검증.",
         applied: "35개 중 27개 적용",
+        score: 27,
         status: "의료기기 중대한 변경 허가",
         done: true,
         mark: "/assets/posts/chiyu/icon.ico",
@@ -67,6 +79,7 @@ export const CASES = [
         title: "마인즈내비 AI",
         desc: "CSAP 네이버 클라우드 위 인프라·GitOps·관측성이 그대로 보안 요구사항의 근거가 되는 클라우드형 SaMD.",
         applied: "35개 중 32개 적용",
+        score: 32,
         status: "디지털의료기기 품목허가",
         done: true,
         mark: "/assets/portfolio/medsec/mnai-mark.png",

@@ -11,7 +11,7 @@ export const metadata: Metadata = getBaseMetadata({
 
 export default function MedSecPortfolioPage() {
     return (
-        <div className="mx-auto max-w-[1080px] px-6 pt-40 pb-24 m:px-4 m:pt-28">
+        <div className="mx-auto max-w-[1080px] px-6 pt-36 pb-32 m:px-4 m:pt-28 m:pb-20">
             <MedSecBanner />
             <MedSecSections />
         </div>

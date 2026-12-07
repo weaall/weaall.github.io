@@ -3,7 +3,7 @@ export function LinkCard({ href, tag, title, desc, color }: { href: string; tag:
     return (
         <a
             href={href}
-            className="group flex flex-col gap-2 rounded-2xl bg-[#f6f5f4] p-7 border-2 border-transparent transition-colors duration-300 hover:border-[color:var(--c)]"
+            className="group flex flex-col gap-2 rounded-xl bg-[#f6f5f4] p-7 border-2 border-transparent transition-colors duration-300 hover:border-[color:var(--c)]"
             style={{ ["--c" as string]: color }}
         >
             <span className="text-xs font-semibold" style={{ color }}>

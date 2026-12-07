@@ -1,6 +1,6 @@
 /**
  * 제품별 상단 배너.
- * 모두 @/components/banner/Banner.styles 의 공통 레이아웃(StartWrap/EndWrap/Title)을 쓴다.
+ * 모두 components/ProductHero(노션 제품 페이지 실측 레이아웃)를 쓴다.
  */
 export { CheeuBanner } from "./CheeuBanner";
 export { MindsNaviBanner } from "./MindsNaviBanner";

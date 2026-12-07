@@ -80,7 +80,7 @@ export function ArchDiagram({
                             {g.boxed ? (
                                 <div
                                     className={`${
-                                        compact ? "rounded-lg p-1.5" : "rounded-2xl p-3"
+                                        compact ? "rounded-lg p-1.5" : "rounded-xl p-3"
                                     } border border-dashed border-[#d6d3ce] h-full flex flex-col justify-center`}
                                 >
                                     {inner}
