@@ -1,7 +1,7 @@
 /**
  * CHEEU. Forest N 아키텍처 — 손으로 그린 SVG.
  *
- * 시스템 아키텍처와 빌드 흐름은 그림 파일(cheeu_sys_origin.png · cheeu_update_origin.png)로 둔다.
+ * 시스템 아키텍처는 InfraDemo(cheeuDemo.ts), 빌드 흐름은 그림 파일(cheeu_build_origin.png)로 둔다.
  * 업데이트: 업데이트 파일 → 검증(서명 · 버전) → 적용(백업 · 교체 · 재검증) → 정상 기동 / 자동 롤백.
  * 데이터: 봉투 암호화 키 계층과 검증된 백업 · 복구 두 줄.
  */

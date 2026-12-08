@@ -2,13 +2,62 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, DatabaseIcon, PackageIcon, PipelineIcon, ShieldIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, SecurityArea, SecurityAreaGrid, TaskCard } from "@/features/portfolio/components";
+import {
+    DiagramPanel,
+    FactGrid,
+    FlowIcon,
+    IconRow,
+    LinkCard,
+    OverviewCard,
+    OverviewGrid,
+    ScreenRow,
+    ScreenSwitcher,
+    SectionTitle,
+    SecurityArea,
+    SecurityAreaGrid,
+    TaskCard,
+} from "@/features/portfolio/components";
+import { InfraDemo } from "@/components/home/InfraDemo";
 import { CheeuDataArch, CheeuUpdateArch } from "./CheeuArch";
+import { CHEEU_DEMO } from "./cheeuDemo";
 
 const C = "#2f7d46";
+const img = (name: string) => `/assets/portfolio/cheeu/${name}`;
+const stack = (name: string) => `/assets/stack/${name}.svg`;
 
 /* ---------------- 다이어그램 데이터 ---------------- */
 
+/** 노트북 한 대에서 도는 구성요소 */
+const runtimeStack: FlowIcon[] = [
+    { src: stack("docker"), label: "Rancher Desktop", sub: "WSL2 컨테이너 런타임" },
+    { src: stack("nginx"), label: "Nginx", sub: "TLS · 정적 리소스" },
+    { src: stack("react"), label: "React 19", sub: "관리자 웹" },
+    { src: stack("nestjs"), label: "NestJS 11", sub: "API 서버" },
+    { src: stack("postgresql"), label: "PostgreSQL 16", sub: "진료 데이터" },
+    { src: stack("redis"), label: "Redis 7.4", sub: "토큰 · 세션" },
+    { src: stack("prisma"), label: "Prisma", sub: "ORM · 스키마" },
+    { src: stack("socketdotio"), label: "Socket.IO", sub: "VR 실시간 제어" },
+];
+
+/** VR 훈련 화면 — 사용설명서(VR사용자용) v2.0.0 에서 발췌, 모두 656×369 */
+const vrShots = [
+    { src: img("vr/01.png"), label: "본인 확인" },
+    { src: img("vr/02.png"), label: "이론 강의" },
+    { src: img("vr/03.png"), label: "마음챙김" },
+    { src: img("vr/04.png"), label: "녹음 답변" },
+    { src: img("vr/05.png"), label: "대인관계" },
+    { src: img("vr/06.png"), label: "퀴즈" },
+    { src: img("vr/07.png"), label: "이완하기" },
+    { src: img("vr/08.png"), label: "완료" },
+];
+
+/** 관리자 화면 — 사용설명서(관리자용) v2.0.0 에서 발췌, 모두 1180×600(ScreenSwitcher 가 겹쳐 그린다) */
+const dashShots = [
+    { src: img("dashboard/patients.png"), label: "환자 관리" },
+    { src: img("dashboard/progress.png"), label: "훈련 진행 현황" },
+    { src: img("dashboard/session.png"), label: "회기 결과지" },
+    { src: img("dashboard/summary.png"), label: "종합 결과" },
+];
 
 // MAI-CSIC-CH(v2.0.0) 시험성적서 항목별 판정 기준
 const securityAreas: SecurityArea[] = [
@@ -20,10 +69,35 @@ const securityAreas: SecurityArea[] = [
     { code: "RA", name: "자원 가용성", total: 5, na: 3, keys: ["검증된 백업", "복구 · 재구성"] },
 ];
 
-const reportPages = [
-    { src: "/assets/portfolio/cheeu/csic_ia01.png", alt: "IA-01 사용자 식별 및 인증" },
-    { src: "/assets/portfolio/cheeu/csic_si09.png", alt: "SI-09 업데이트 진본성 · 무결성 검증" },
-    { src: "/assets/portfolio/cheeu/csic_ra02.png", alt: "RA-02 의료기기 백업" },
+/** 시험성적서 발췌 — 항목별 요구사항 · 시험방법 · 결과 페이지 */
+const reportItems = [
+    {
+        code: "IA-01",
+        title: "사용자 식별 및 인증",
+        src: img("csic_ia01.png"),
+        points: [
+            { title: "역할별 인증", items: ["관리자 · 치료사 계정 로그인", "VR 기기는 기기 키로 별도 인증"] },
+            { title: "세션 통제", items: ["토큰 화이트리스트로 즉시 무효화", "반복 실패 시 계정 잠금"] },
+        ],
+    },
+    {
+        code: "SI-09",
+        title: "업데이트 진본성 · 무결성",
+        src: img("csic_si09.png"),
+        points: [
+            { title: "서명 검증", items: ["Authenticode 서명 확인", "서명자 지문 고정"] },
+            { title: "버전 · 해시", items: ["다운그레이드 차단", "SHA-256 불일치 시 자동 롤백"] },
+        ],
+    },
+    {
+        code: "RA-02",
+        title: "의료기기 백업",
+        src: img("csic_ra02.png"),
+        points: [
+            { title: "자동 백업", items: ["실행 시 덤프 생성", "하루 1개 · 7일치 보관"] },
+            { title: "복원 검증", items: ["덤프 목록 검사로 복원 가능 여부 확인", "손상 감지 시 동의 후 복구"] },
+        ],
+    },
 ];
 
 /* ---------------- 컴포넌트 ---------------- */
@@ -33,8 +107,10 @@ export function CheeuSections() {
     const buildRef = useRef<HTMLDivElement>(null);
     const updateRef = useRef<HTMLDivElement>(null);
     const dataRef = useRef<HTMLDivElement>(null);
-    const securityRef = useRef<HTMLDivElement>(null);
+    const userRef = useRef<HTMLDivElement>(null);
     const adminRef = useRef<HTMLDivElement>(null);
+    const securityRef = useRef<HTMLDivElement>(null);
+    const licenseRef = useRef<HTMLDivElement>(null);
 
     const scrollTo = (ref: React.RefObject<HTMLDivElement | null>) => ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -49,7 +125,7 @@ export function CheeuSections() {
                     title="시스템 아키텍처"
                     description="폐쇄망 노트북 기반의 설치형 컨테이너 시스템"
                     onClick={() => scrollTo(systemRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_sys_origin.png" alt="시스템 아키텍처" />}
+                    preview={<img className="w-full object-contain" src={img("cheeu_sys.png")} alt="시스템 아키텍처" />}
                 />
                 <OverviewCard
                     icon={PipelineIcon}
@@ -57,7 +133,7 @@ export function CheeuSections() {
                     title="빌드 · 패키징"
                     description="단일 명령 기반 설치 파일 빌드 · 서명 자동화"
                     onClick={() => scrollTo(buildRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_update_origin.png" alt="빌드 · 패키징" />}
+                    preview={<img className="w-full object-contain" src={img("cheeu_build.png")} alt="빌드 · 패키징" />}
                 />
                 <OverviewCard
                     icon={ShieldIcon}
@@ -65,7 +141,7 @@ export function CheeuSections() {
                     title="오프라인 업데이트"
                     description="서명 · 버전 · 해시 검증 기반 오프라인 업데이트"
                     onClick={() => scrollTo(updateRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_update.png" alt="오프라인 업데이트" />}
+                    preview={<img className="w-full object-contain" src={img("cheeu_update.png")} alt="오프라인 업데이트" />}
                 />
                 <OverviewCard
                     icon={DatabaseIcon}
@@ -73,7 +149,15 @@ export function CheeuSections() {
                     title="데이터 보호 · 백업"
                     description="봉투 암호화 및 검증된 백업 기반 로컬 데이터 보호"
                     onClick={() => scrollTo(dataRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_data.png" alt="데이터 보호 · 백업" />}
+                    preview={<img className="w-full object-contain" src={img("cheeu_data.png")} alt="데이터 보호 · 백업" />}
+                />
+                <OverviewCard
+                    icon={AdminLayoutIcon}
+                    color={C}
+                    title="관리자 대시보드"
+                    description="환자 · 기기 · 훈련 관리 및 회기별 결과지"
+                    onClick={() => scrollTo(adminRef)}
+                    preview={<img className="w-full object-contain" src={img("cheeu_admin.png")} alt="관리자 대시보드" />}
                 />
                 <OverviewCard
                     icon={ShieldIcon}
@@ -81,15 +165,7 @@ export function CheeuSections() {
                     title="사이버보안 시험성적서"
                     description="KS X IEC 62443-4-2 35개 항목 기반 사이버보안 시험성적서"
                     onClick={() => scrollTo(securityRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_security.png" alt="사이버보안 시험성적서" />}
-                />
-                <OverviewCard
-                    icon={AdminLayoutIcon}
-                    color={C}
-                    title="관리자 웹 · AI 노트"
-                    description="웹 기반 환자 · 기기 · 훈련 관리 및 음성 전사"
-                    onClick={() => scrollTo(adminRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_admin.png" alt="관리자 웹 · AI 노트" />}
+                    preview={<img className="w-full object-contain" src={img("cheeu_security.png")} alt="사이버보안 시험성적서" />}
                 />
             </OverviewGrid>
 
@@ -97,8 +173,9 @@ export function CheeuSections() {
             <div ref={systemRef} className="pt-20">
                 <SectionTitle>시스템 아키텍처</SectionTitle>
                 <div className="flex flex-col gap-6">
-                    <DiagramPanel title="폐쇄망 설치형 컨테이너 아키텍처">
-                        <img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_sys_origin.png" alt="CHEEU. Forest N 시스템 아키텍처" />
+                    <InfraDemo demo={CHEEU_DEMO} />
+                    <DiagramPanel title="노트북 한 대에서 도는 구성요소">
+                        <IconRow items={runtimeStack} color={C} />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="폐쇄망 런타임 구성" bullets={["설치 파일 내 이미지만 사용", "DB · 캐시 외부 비노출", "기기별 비밀값 생성 · 잠금", "비밀값 누락 시 기동 차단"]} />
@@ -112,8 +189,8 @@ export function CheeuSections() {
             <div ref={buildRef} className="pt-20">
                 <SectionTitle>빌드 · 패키징</SectionTitle>
                 <div className="flex flex-col gap-6">
-                    <DiagramPanel title="설치 파일 빌드 · 서명 · 오프라인 반입">
-                        <img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_update_origin.png" alt="CHEEU. Forest N 빌드 · 배포 흐름" />
+                    <DiagramPanel title="설치 파일 빌드 · 서명 · 검증">
+                        <img className="w-full object-contain" src={img("cheeu_build_origin.png")} alt="CHEEU. Forest N 빌드 파이프라인" />
                     </DiagramPanel>
                     <FactGrid
                         color={C}
@@ -127,7 +204,7 @@ export function CheeuSections() {
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="빌드 진입점 단일화" bullets={["분리된 빌드 스크립트 통합", "단계별 검증 삽입", "설치 파일 단독 · 재검증 옵션"]} />
                         <TaskCard index={2} color={C} title="빌드 자동 검증" bullets={["빌드 도구 · 인증서 지문 사전 확인", "서명 · 버전 · 태그 사후 검증", "산출물 해시 출력"]} />
-                        <TaskCard index={3} color={C} title="SOUP · 라이선스 관리" bullets={["베이스 이미지 버전 고정", "고지문 · 부품 목록 동봉", "라이선스 이슈 식별 · 기록"]} />
+                        <TaskCard index={3} color={C} title="SOUP · 라이선스 관리" bullets={["베이스 이미지 버전 고정", "SBOM 생성 · 취약점 점검", "고지문 · 부품 목록 동봉"]} />
                     </div>
                 </div>
             </div>
@@ -162,9 +239,21 @@ export function CheeuSections() {
                 </div>
             </div>
 
+            {/* VR 사용자 레이아웃 */}
+            <div ref={userRef} className="pt-20">
+                <SectionTitle>VR 훈련 화면</SectionTitle>
+                <ScreenRow shots={vrShots} cols={4} framed />
+            </div>
+
+            {/* 관리자 대시보드 */}
+            <div ref={adminRef} className="pt-20">
+                <SectionTitle>관리자 대시보드</SectionTitle>
+                <ScreenSwitcher shots={dashShots} color={C} />
+            </div>
+
             {/* 사이버보안 */}
             <div ref={securityRef} className="pt-20">
-                <SectionTitle>사이버보안 시험성적서</SectionTitle>
+                <SectionTitle>사이버보안</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid
                         color={C}
@@ -178,46 +267,53 @@ export function CheeuSections() {
                     <DiagramPanel title="KS X IEC 62443-4-2 영역별 적용" desc="35개 항목 중 27개 적용 · 악성코드 · 물리 변조 · 부팅 · DoS 등 8개는 폐쇄망 설치형 구조상 해당 없음">
                         <SecurityAreaGrid color={C} areas={securityAreas} />
                     </DiagramPanel>
-                    <DiagramPanel title="시험성적서 발췌" desc="MAI-CSIC-CH(v2.0.0) · 항목별 요구사항 · 시험기준 · 시험방법 · 결과">
-                        <div className="grid grid-cols-3 items-start gap-4 m:grid-cols-1">
-                            {reportPages.map((p) => (
-                                <figure key={p.src} className="flex flex-col gap-2">
-                                    <img className="w-full rounded-lg border border-[#ededeb]" src={p.src} alt={p.alt} />
-                                    <figcaption className="text-center text-[12px] text-[#787774]">{p.alt}</figcaption>
-                                </figure>
+                    <DiagramPanel title="시험성적서 발췌" desc="MAI-CSIC-CH(v2.0.0) · 항목별 요구사항 · 시험방법 · 결과">
+                        <div className="grid grid-cols-3 gap-5 m:grid-cols-1">
+                            {reportItems.map((r) => (
+                                <div key={r.code} className="flex flex-col overflow-hidden rounded-xl border border-[#ececea] bg-white">
+                                    <div className="h-[220px] overflow-hidden border-b border-[#ececea] bg-[#f6f5f4] px-4 pt-4">
+                                        <img className="w-full rounded-t-md shadow-sm" src={r.src} alt={`${r.code} ${r.title}`} />
+                                    </div>
+                                    <div className="flex flex-col gap-2 p-5">
+                                        <span className="text-xs font-semibold" style={{ color: C }}>
+                                            {r.code}
+                                        </span>
+                                        <h3 className="text-[17px] font-bold tracking-[-0.01em] text-black/90">{r.title}</h3>
+                                        <ul className="flex flex-col gap-1">
+                                            {r.points.flatMap((p) => p.items).map((it) => (
+                                                <li key={it} className="break-keep text-[14px] leading-[1.5] text-black/65">
+                                                    · {it}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
                             ))}
                         </div>
                     </DiagramPanel>
                 </div>
+                <div className="mt-6">
+                    <LinkCard color={C} href="/post/chiyu-forest-security" tag="시험성적서" title="치유포레스트 사이버보안 시험성적서" desc="35개 항목별 요구사항 · 판정 · 구현 요약" />
+                </div>
             </div>
 
-            {/* 관리자 웹 */}
-            <div ref={adminRef} className="pt-20">
-                <SectionTitle>관리자 웹 · AI 노트</SectionTitle>
-                <div className="flex gap-6 m:flex-col">
-                    <div className="w-3/5 m:w-full">
-                        <DiagramPanel title="환자 · 기기 · 훈련 관리" desc="기기 페어링 · 훈련 세션 실시간 제어 · 결과 조회 · 비식별 인쇄 리포트">
-                            <img className="w-full object-contain" src="/assets/portfolio/cheeu/login.png" alt="CHEEU. Forest N 로그인" />
-                        </DiagramPanel>
-                    </div>
-                    <div className="w-2/5 m:w-full flex">
-                        <TaskCard index={1} color={C} title="오프라인 음성 전사" className="w-full">
-                            <div className="mt-4 flex flex-col gap-4">
-                                <ArchDiagram
-                                    color={C}
-                                    groups={[
-                                        { nodes: [{ label: "VR 녹음", tone: "dark" }] },
-                                        { nodes: [{ label: "기기 내 전사", tone: "brand" }] },
-                                        { nodes: [{ label: "암호화 저장", tone: "soft" }] },
-                                    ]}
-                                />
-                                <ul className="text-[#191918] text-base list-disc pl-5 space-y-1 break-keep">
-                                    <li>기기 내 오프라인 음성 변환</li>
-                                    <li>전사 실패 시 원본 음성 보존</li>
-                                    <li>외부 전송 없는 개인정보 보호</li>
-                                </ul>
-                            </div>
-                        </TaskCard>
+            {/* 인허가 */}
+            <div ref={licenseRef} className="pt-20">
+                <SectionTitle>인허가</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <FactGrid
+                        color={C}
+                        facts={[
+                            { value: "품목허가", label: "D 제허 26-6호 · 2026.02" },
+                            { value: "혁신의료기기", label: "통합-일반 제78호" },
+                            { value: "경미한 변경", label: "2026.05 · 2026.07 반영" },
+                            { value: "v2.0.0", label: "중대한 변경허가 심사 중" },
+                        ]}
+                    />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="사이버보안 시험성적서" bullets={["35개 항목 판정 · 시험방법 정리", "설치환경 테스트 절차 작성"]} />
+                        <TaskCard index={2} color={C} title="구성요소 · 구조 문서" bullets={["부분품 및 구성요소 모듈표", "설치 관리자 변경 반영", "변경 전후 대비표"]} />
+                        <TaskCard index={3} color={C} title="SOUP · SBOM 관리" bullets={["CycloneDX SBOM 생성", "OSV · NVD 취약점 점검", "오픈소스 라이선스 고지"]} />
                     </div>
                 </div>
             </div>
