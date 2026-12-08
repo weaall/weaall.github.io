@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
  *  - 높이 64px, 흰 배경, 스크롤하면 1px 아래선
  *  - 왼쪽 메뉴: 14px/500, 좌우 12px 여백, 높이 44px, 8px 라운드, 올리면 옅은 회색
  *  - 가운데 로고, 오른쪽 보조 링크 + 작은 파란 버튼(높이 28px)
- *  - "포트폴리오"는 노션처럼 화면 폭 메가 메뉴로 펼친다
+ *  - "포트폴리오"는 노션처럼 화면 폭 메가 메뉴로 펼치고, 내용은 메뉴 버튼과 같은 왼쪽 선에서 시작한다
  */
 
 const PRODUCTS = [
@@ -24,15 +24,8 @@ const FIELDS = [
     { t: "전체 포트폴리오", href: "/portfolio" },
 ];
 
-const RESOURCES = [
-    { t: "기술 글", href: "/post" },
-    { t: "개발 기록", href: "/dev" },
-    { t: "알고리즘 연습", href: "/prac" },
-];
-
 const NAV = [
     { t: "글", href: "/post" },
-    { t: "개발 기록", href: "/dev" },
     { t: "소개", href: "/me" },
 ];
 
@@ -41,7 +34,7 @@ const navItem = "flex h-11 items-center rounded-lg px-3 text-[14px] font-medium 
 function MegaMenu() {
     return (
         <div className="absolute left-0 top-full w-full border-b border-[#e9e9e7] bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
-            <div className="mx-auto grid max-w-[1080px] grid-cols-[2fr_1fr_1fr] gap-10 px-6 pb-10 pt-6">
+            <div className="grid max-w-[840px] grid-cols-[2fr_1fr] gap-10 px-6 pb-10 pt-6">
                 <div>
                     <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">회사 제품</p>
                     <div className="grid grid-cols-2 gap-1">
@@ -65,14 +58,6 @@ function MegaMenu() {
                     {FIELDS.map((f) => (
                         <a key={f.href} href={f.href} className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/90 hover:bg-black/[0.04]">
                             {f.t}
-                        </a>
-                    ))}
-                </div>
-                <div>
-                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">자료</p>
-                    {RESOURCES.map((r) => (
-                        <a key={r.href} href={r.href} className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/90 hover:bg-black/[0.04]">
-                            {r.t}
                         </a>
                     ))}
                 </div>
@@ -182,7 +167,7 @@ export default function Header() {
                         </div>
                     ))}
                     <p className="px-3 pb-1 pt-4 text-[13px] font-medium text-gray-400">더 보기</p>
-                    {[...FIELDS, ...RESOURCES, { t: "소개", href: "/me" }, { t: "GitHub", href: "https://github.com/weaall" }].map((r) => (
+                    {[...FIELDS, { t: "글", href: "/post" }, { t: "소개", href: "/me" }, { t: "GitHub", href: "https://github.com/weaall" }].map((r) => (
                         <a key={r.t} href={r.href} className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-black/90 active:bg-black/[0.04]">
                             {r.t}
                         </a>
