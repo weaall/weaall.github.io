@@ -126,6 +126,7 @@ export const QUGO_DEMO: Demo = {
     zones,
     zoneOrder: ["vm", "ext", "ci", "edge", "compose"],
     logo: "/assets/qugo-logo.png",
+    shell: "docker logs -f",
     info: [
         ["cloud", "GCP · Compute Engine"],
         ["runtime", "Docker Compose"],

@@ -29,6 +29,8 @@ export type Demo = {
     chain?: string[];
     logo: string;
     info: [string, string][];
+    /** 로그 창 첫 줄 명령. 기본은 쿠버네티스(kubectl) */
+    shell?: string;
 };
 
 /**
@@ -410,7 +412,7 @@ export function InfraDemo({ demo = MNAI }: { demo?: Demo }) {
 
                 {/* 로그 */}
                 <div className="flex w-[20%] flex-col gap-1 bg-[#191918] px-4 py-5 font-mono text-[11px] leading-[1.7] m:hidden">
-                    <span className="mb-2 text-[11px] text-white/35">$ kubectl logs -f · {sc.tab}</span>
+                    <span className="mb-2 text-[11px] text-white/35">$ {demo.shell ?? "kubectl logs -f"} · {sc.tab}</span>
                     {done.map((s, k) => (
                         <span key={`${scene}-${k}`} className="flex animate-[pillIn_0.35s_ease-out] gap-2">
                             <span className={s.bad ? "text-[#f87171]" : "text-[#4ade80]"}>{s.bad ? "✕" : "✓"}</span>

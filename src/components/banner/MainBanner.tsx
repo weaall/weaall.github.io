@@ -62,6 +62,7 @@ function ProjectList() {
 
 /** 알약 안에서 돌아가는 단어 — "○○부터 인허가까지" */
 const WORDS = [
+    { w: "화면", c: "#d9366e", bg: "#fde8ef" },
     { w: "설계", c: "#0075de", bg: "#e6f1fc" },
     { w: "인프라", c: "#1a8f7a", bg: "#e3f4f0" },
     { w: "보안", c: "#c2410c", bg: "#fdeee6" },
@@ -102,7 +103,7 @@ export default function MainBanner() {
     return (
         <section className="flex w-full flex-col items-center text-center">
             <h1 className="flex flex-col items-center whitespace-nowrap text-[5.5rem] font-semibold leading-[1.12] tracking-[-0.048em] text-[#191918] m:text-[2.05rem]">
-                <span className="sr-only">디지털의료기기의 설계 · 인프라 · 보안 · 시험부터 인허가까지</span>
+                <span className="sr-only">디지털의료기기의 화면 · 설계 · 인프라 · 보안 · 시험부터 인허가까지</span>
                 <span aria-hidden>디지털의료기기의</span>
                 <span aria-hidden className="flex items-center gap-[0.16em]">
                     <RotatingPill />

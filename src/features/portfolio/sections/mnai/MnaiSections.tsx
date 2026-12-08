@@ -237,13 +237,27 @@ export function MnaiSections() {
             {/* 사용자 레이아웃 */}
             <div ref={userRef} className="pt-20">
                 <SectionTitle>사용자 레이아웃</SectionTitle>
-                <ScreenRow shots={surveyShots} />
+                <div className="flex flex-col gap-10">
+                    <ScreenRow shots={surveyShots} />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="모바일 설문 흐름" bullets={["토큰 링크로 바로 진입", "본인인증 · 약관 · 문항 단계 구성", "진행률 표시 · 응답 단계 테스트"]} />
+                        <TaskCard index={2} color={C} title="이어하기" bullets={["응답을 기기에 임시 저장", "문항 구성이 바뀌면 저장본 무효화", "중단 후 같은 위치에서 재개"]} />
+                        <TaskCard index={3} color={C} title="한 · 영 다국어" bullets={["문구 사전 분리 · 언어 전환 토글", "누락 번역 키 자동 테스트"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 관리자 대시보드 */}
             <div ref={adminRef} className="pt-20">
                 <SectionTitle>관리자 대시보드</SectionTitle>
-                <ScreenSwitcher shots={dashShots} color={C} />
+                <div className="flex flex-col gap-6">
+                    <ScreenSwitcher shots={dashShots} color={C} />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="기능 단위 화면 구조" bullets={["entities · features · widgets 계층 분리", "서버 상태 TanStack Query · 표 TanStack Table"]} />
+                        <TaskCard index={2} color={C} title="역할별 접근 제어" bullets={["본사 · 병원 로그인 경로 분리", "미들웨어에서 비공개 경로 차단"]} />
+                        <TaskCard index={3} color={C} title="업무 자동화 화면" bullets={["통계 · 정산 엑셀 내보내기", "결과지 일괄 압축 다운로드", "패키지 QR 코드 인쇄"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 사이버보안 */}

@@ -128,6 +128,7 @@ export const CHEEU_DEMO: Demo = {
     zones,
     zoneOrder: ["pc", "nsis", "boot", "compose"],
     logo: "/assets/portfolio/medsec/cheeu-logo.png",
+    shell: "docker logs -f",
     info: [
         ["runtime", "Rancher Desktop · WSL2"],
         ["net", "폐쇄망 · 인터넷 없음"],

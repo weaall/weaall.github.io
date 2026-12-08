@@ -192,15 +192,6 @@ export function CheeuSections() {
                     <DiagramPanel title="설치 파일 빌드 · 서명 · 검증">
                         <img className="w-full object-contain" src={img("cheeu_build_origin.png")} alt="CHEEU. Forest N 빌드 파이프라인" />
                     </DiagramPanel>
-                    <FactGrid
-                        color={C}
-                        facts={[
-                            { value: "1.2 GB", label: "이미지 · 런타임 · 선행 구성요소 포함 설치 파일" },
-                            { value: "15~20분", label: "전체 빌드 · 설치 파일 단독 약 6분" },
-                            { value: "22항목", label: "빌드 전 회귀 테스트" },
-                            { value: "5개", label: "산출물 및 해시 목록" },
-                        ]}
-                    />
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="빌드 진입점 단일화" bullets={["분리된 빌드 스크립트 통합", "단계별 검증 삽입", "설치 파일 단독 · 재검증 옵션"]} />
                         <TaskCard index={2} color={C} title="빌드 자동 검증" bullets={["빌드 도구 · 인증서 지문 사전 확인", "서명 · 버전 · 태그 사후 검증", "산출물 해시 출력"]} />
@@ -221,6 +212,7 @@ export function CheeuSections() {
                         <TaskCard index={2} color={C} title="설치 상태 단일 관리" bullets={["버전 · 빌드 · 경로 통합 기록", "적용 · 롤백 이력 추적"]} />
                         <TaskCard index={3} color={C} title="위변조 회귀 테스트" bullets={["변조 · 타 서명 · 무서명 파일 거부", "시스템 명령 절대 경로 호출"]} />
                     </div>
+                    <LinkCard color={C} href="/post/cheeu-offline-update" tag="사례" title="인터넷 없는 병원 PC에서 업데이트를 믿는 법" desc="폐쇄망에서 서명 Valid 판정이 정상 업데이트를 막는 이유 · 지문 고정 · 3단 검증 · 자동 롤백" />
                 </div>
             </div>
 
@@ -248,7 +240,15 @@ export function CheeuSections() {
             {/* 관리자 대시보드 */}
             <div ref={adminRef} className="pt-20">
                 <SectionTitle>관리자 대시보드</SectionTitle>
-                <ScreenSwitcher shots={dashShots} color={C} />
+                <div className="flex flex-col gap-6">
+                    <ScreenSwitcher shots={dashShots} color={C} />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="실시간 진행 현황" bullets={["SSE 로 VR 훈련 진행률 실시간 반영", "콜백 고정으로 재연결 폭주 제거", "재연결 시 최신 토큰 · 지연 재시도"]} />
+                        <TaskCard index={2} color={C} title="결과지 인쇄 · 비식별" bullets={["회기 · 종합 결과 그래프 시각화", "인쇄 시 성명 마스킹 · 관리번호만 표기", "기기 밖으로 나가는 문서 가명처리"]} />
+                        <TaskCard index={3} color={C} title="세션 보호 · 화면 테스트" bullets={["무입력 시간 기준 유휴 세션 잠금", "역할별 라우트 보호", "관리 · 결과지 흐름 MSW 통합 테스트"]} />
+                    </div>
+                    <LinkCard color={C} href="/post/cheeu-sse-reconnect" tag="사례" title="SSE 재연결 폭주와 토큰 만료 후 영구 단절 고치기" desc="렌더와 연결 수명을 분리한 React SSE 구독 훅 · 원인 3가지와 해결 · 테스트" />
+                </div>
             </div>
 
             {/* 사이버보안 */}
