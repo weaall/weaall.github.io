@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, DatabaseIcon, PackageIcon, PipelineIcon, ShieldIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, CheckList, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, TaskCard } from "@/features/portfolio/components";
+import { ArchDiagram, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, SecurityArea, SecurityAreaGrid, TaskCard } from "@/features/portfolio/components";
 import { CheeuBuildArch, CheeuDataArch, CheeuSystemArch, CheeuUpdateArch } from "./CheeuArch";
 
 const C = "#2f7d46";
@@ -10,13 +10,20 @@ const C = "#2f7d46";
 /* ---------------- 다이어그램 데이터 ---------------- */
 
 
-const securityItems = [
-    { t: "식별 · 인증 (IA)", d: "관리자 · 사용자 · 기기 인증 · 실패 잠금" },
-    { t: "사용 통제 (UC)", d: "역할별 권한 · 유휴 잠금 · 중복 로그인 차단" },
-    { t: "시스템 무결성 (SI)", d: "서명 · 해시 검증 · 다운그레이드 차단 · 롤백" },
-    { t: "데이터 기밀성 (DC)", d: "TLS · 저장 데이터 암호화 · 기기별 비밀값" },
-    { t: "적시 대응 (TRE)", d: "감사 로그 보호 · 업데이트 이력" },
-    { t: "자원 가용성 (RA)", d: "검증된 백업 · 복구 도구 · 권한 강화" },
+// MAI-CSIC-CH(v2.0.0) 시험성적서 항목별 판정 기준
+const securityAreas: SecurityArea[] = [
+    { code: "IA", name: "식별 · 인증", total: 8, na: 0, keys: ["관리자 · 사용자 · 기기 인증", "실패 잠금"] },
+    { code: "UC", name: "사용 통제", total: 7, na: 0, keys: ["역할별 권한", "유휴 잠금", "감사기록"] },
+    { code: "SI", name: "시스템 무결성", total: 11, na: 5, keys: ["서명 · 해시 검증", "다운그레이드 차단", "롤백"] },
+    { code: "DC", name: "데이터 기밀성", total: 3, na: 0, keys: ["TLS", "저장 데이터 암호화", "비식별화"] },
+    { code: "TRE", name: "적시 대응", total: 1, na: 0, keys: ["감사로그 접근 제한"] },
+    { code: "RA", name: "자원 가용성", total: 5, na: 3, keys: ["검증된 백업", "복구 · 재구성"] },
+];
+
+const reportPages = [
+    { src: "/assets/portfolio/cheeu/csic_ia01.png", alt: "IA-01 사용자 식별 및 인증" },
+    { src: "/assets/portfolio/cheeu/csic_si09.png", alt: "SI-09 업데이트 진본성 · 무결성 검증" },
+    { src: "/assets/portfolio/cheeu/csic_ra02.png", alt: "RA-02 의료기기 백업" },
 ];
 
 /* ---------------- 컴포넌트 ---------------- */
@@ -162,13 +169,25 @@ export function CheeuSections() {
                     <FactGrid
                         color={C}
                         facts={[
-                            { value: "27 / 35", label: "적용 항목 · 8개 기관 운영환경 책임" },
-                            { value: "6개 영역", label: "인증 · 통제 · 무결성 · 기밀성 · 대응 · 가용성" },
-                            { value: "2026.04", label: "의료기기 중대한 변경 허가" },
+                            { value: "27 / 35", label: "적용 항목 · 8개 해당 없음" },
+                            { value: "6개 영역", label: "KS X IEC 62443-4-2 기준" },
+                            { value: "v2.0.0", label: "중대한 변경허가 신청 · 2026.11" },
                             { value: "자체 작성", label: "시험성적서 · 설치환경 테스트 절차" },
                         ]}
                     />
-                    <CheckList color={C} items={securityItems} />
+                    <DiagramPanel title="KS X IEC 62443-4-2 영역별 적용" desc="35개 항목 중 27개 적용 · 악성코드 · 물리 변조 · 부팅 · DoS 등 8개는 폐쇄망 설치형 구조상 해당 없음">
+                        <SecurityAreaGrid color={C} areas={securityAreas} />
+                    </DiagramPanel>
+                    <DiagramPanel title="시험성적서 발췌" desc="MAI-CSIC-CH(v2.0.0) · 항목별 요구사항 · 시험기준 · 시험방법 · 결과">
+                        <div className="grid grid-cols-3 items-start gap-4 m:grid-cols-1">
+                            {reportPages.map((p) => (
+                                <figure key={p.src} className="flex flex-col gap-2">
+                                    <img className="w-full rounded-lg border border-[#ededeb]" src={p.src} alt={p.alt} />
+                                    <figcaption className="text-center text-[12px] text-[#787774]">{p.alt}</figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </DiagramPanel>
                 </div>
             </div>
 

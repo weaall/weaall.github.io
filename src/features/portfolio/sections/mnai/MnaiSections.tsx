@@ -13,6 +13,8 @@ import {
     OverviewGrid,
     ScreenRow,
     ScreenSwitcher,
+    SecurityArea,
+    SecurityAreaGrid,
     SectionTitle,
     StepFlow,
     TaskCard,
@@ -72,7 +74,7 @@ const surveyShots = [
 ];
 
 /** KS X IEC 62443-4-2 영역별 항목 — 시험성적서 글(mnai-security-test)과 같은 숫자 */
-const securityAreas = [
+const securityAreas: SecurityArea[] = [
     { code: "IA", name: "식별 · 인증", total: 8, na: 0, keys: ["5회 실패 30분 잠금", "90일 재설정"] },
     { code: "UC", name: "사용 통제", total: 7, na: 0, keys: ["PBAC 최소권한", "실시간 감사로그"] },
     { code: "SI", name: "시스템 무결성", total: 11, na: 3, keys: ["TLS 1.3", "SHA-256 다이제스트", "Falco · WAF"] },
@@ -258,35 +260,7 @@ export function MnaiSections() {
                         ]}
                     />
                     <DiagramPanel title="KS X IEC 62443-4-2 영역별 적용" desc="35개 항목 중 32개 적용 · SI 3개는 물리 · 부팅 무결성 항목이라 해당 없음">
-                        <div className="grid grid-cols-3 gap-4 m:grid-cols-1">
-                            {securityAreas.map((a) => (
-                                <div key={a.code} className="flex flex-col gap-3 rounded-xl border border-[#ededeb] p-5">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <span className="rounded-md px-2 py-0.5 text-[12px] font-bold text-white" style={{ background: C }}>
-                                                {a.code}
-                                            </span>
-                                            <span className="text-[15px] font-bold text-[#191918]">{a.name}</span>
-                                        </div>
-                                        <span className="text-[13px] font-semibold" style={{ color: C }}>
-                                            {a.total - a.na} / {a.total}
-                                        </span>
-                                    </div>
-                                    <div className="flex gap-1">
-                                        {Array.from({ length: a.total }, (_, i) => (
-                                            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < a.total - a.na ? C : "#e9e9e7" }} />
-                                        ))}
-                                    </div>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {a.keys.map((k) => (
-                                            <span key={k} className="rounded-full bg-[#f1f6f8] px-2.5 py-1 text-[12px] text-[#37352f]">
-                                                {k}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                        <SecurityAreaGrid color={C} areas={securityAreas} />
                     </DiagramPanel>
                     <LinkCard
                         color={C}

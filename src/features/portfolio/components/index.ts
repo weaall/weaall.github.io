@@ -8,7 +8,6 @@
  */
 export { ArchDiagram, DiagramNodeBox } from "./ArchDiagram";
 export type { DiagramGroup, DiagramNode } from "./ArchDiagram";
-export { CheckList } from "./CheckList";
 export { DiagramPanel } from "./DiagramPanel";
 export { FactGrid } from "./FactGrid";
 export { IconRow } from "./IconFlow";
@@ -25,3 +24,5 @@ export { StepFlow } from "./StepFlow";
 export { TaskCard } from "./TaskCard";
 export { tone } from "./tokens";
 export { FeatureRow } from "./FeatureRow";
+export { SecurityAreaGrid } from "./SecurityAreaGrid";
+export type { SecurityArea } from "./SecurityAreaGrid";

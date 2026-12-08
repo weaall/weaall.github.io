@@ -79,7 +79,7 @@ const SKILLS: { k: string; ink: string; bg: string; icon: React.ReactNode; chips
             { n: "GPG 이미지 서명 검증", i: "gnuprivacyguard" },
             { n: "KMS 봉투 암호화" },
             { n: "2등급 품목허가" },
-            { n: "중대한 변경 허가" },
+            { n: "중대한 변경허가 신청" },
         ],
     },
 ];
