@@ -28,7 +28,7 @@ export function QugoBanner() {
                             플랫폼 <span className={`tracking-[0.04em] ${roboto.className}`}>QUGO</span>
                         </span>
                     </tw.Title>
-                    <p className="text-[1.25rem] leading-relaxed tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
+                    <p className="text-[1.3rem] leading-none tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
                         {/* 윗줄이 길어 자간만 좁혀 두 줄 폭을 맞춘다 */}
                         <span className="tracking-[-0.11em]">
                             {"직무스트레스 · 번아웃 · 감정노동 등 "}

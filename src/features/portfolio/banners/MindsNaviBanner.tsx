@@ -48,7 +48,7 @@ export function MindsNaviBanner() {
                         <span className="block whitespace-nowrap text-[4rem] tracking-[-0.28rem] m:text-[2.5rem]">정신건강 분석평가</span>
                         <span className={`block tracking-[0.08em] ${roboto.className}`}>Minds. NAVI</span>
                     </tw.Title>
-                    <p className="text-[1.25rem] leading-relaxed tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
+                    <p className="text-[1.3rem] leading-none tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
                         <span className="text-[#1a8f7a]">심리평가</span>
                         {"로 우울 상태와 정신건강 취약·보호요인을 확인"}
                         <br />

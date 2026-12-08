@@ -14,19 +14,6 @@ export interface TableData {
     colWidths?: (number | null)[]; // 열별 고정 너비(px). 없으면 내용에 맞춰 자동.
 }
 
-// 셀 배경 팔레트(노션풍 옅은 배경). null = 없음(기본).
-export const TABLE_COLORS: (string | null)[] = [
-    null,
-    "#f1f0ef",
-    "#faebdd",
-    "#fbf3db",
-    "#ddedea",
-    "#ddebf1",
-    "#eae4f2",
-    "#f4dfeb",
-    "#fbe4e4",
-];
-
 // 마크다운 post-table(Th/globals의 td:first-child)과 동일한 헤더 음영색.
 export const HEADER_BG = "#f4f3f1";
 

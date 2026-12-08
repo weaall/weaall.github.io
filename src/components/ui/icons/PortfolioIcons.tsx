@@ -94,14 +94,6 @@ export const PipelineIcon = ({ color = "#000", width = "100%", height = "100%" }
     </svg>
 );
 
-export const AIIcon = ({ color = "#000", width = "100%", height = "100%" }) => (
-    <svg width={width} height={height} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="5" width="14" height="14" rx="3" stroke={color} strokeWidth="1.6" />
-        <path d="M9 2.5v2.5M15 2.5v2.5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="m9 15 1.6-6h.8L13 15M9.7 12.6h2.6M15 9v6" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-);
-
 export const PackageIcon = ({ color = "#000", width = "100%", height = "100%" }) => (
     <svg width={width} height={height} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" />

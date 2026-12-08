@@ -9,10 +9,6 @@ interface EditableToggleButtonProps {
 }
 
 
-export const EditablePBlockWrap = tw.div`
-  flex items-start justify-start
-`;
-
 export const EditablePBlock = tw.div`
   notranslate
   w-full
@@ -238,14 +234,3 @@ export const EditableTogglePBlock = tw.div`
   [&:empty]:after:font-medium
 `;
 
-
-export const EditableTogglePButton = tw.div<EditableToggleButtonProps>`
-  pt-[3px] pr-[8px]
-  text-(--text-muted)
-  text-[13px]
-  leading-[1.5]
-  cursor-pointer
-  select-none
-  flex-shrink-0
-  hover:text-(--text)
-`;

@@ -25,23 +25,6 @@ function IconBox({ item, size, color, compact = false }: { item: FlowIcon; size:
     );
 }
 
-/** 화살표로 이어지는 아이콘 흐름. 요청이 지나는 경로처럼 순서가 있을 때 쓴다. */
-export function IconFlow({ items, color, compact = false }: { items: FlowIcon[]; color: string; compact?: boolean }) {
-    const size = compact ? 26 : 46;
-    return (
-        <div className={`w-full flex items-start ${compact ? "gap-1" : "gap-2 m:flex-col m:items-center"}`}>
-            {items.map((it, i) => (
-                <div key={it.label} className={`flex-1 flex items-center ${compact ? "gap-1" : "gap-2 m:flex-col"} min-w-0`}>
-                    <div className="flex-1 w-full min-w-0">
-                        <IconBox item={it} size={size} color={color} compact={compact} />
-                    </div>
-                    {i < items.length - 1 && <Connector compact={compact} />}
-                </div>
-            ))}
-        </div>
-    );
-}
-
 /** 화살표 없이 나열하는 아이콘 그리드. 사용 중인 서비스 목록처럼 순서가 없을 때 쓴다. */
 export function IconRow({ items, color, cols = 4 }: { items: FlowIcon[]; color: string; cols?: number }) {
     return (

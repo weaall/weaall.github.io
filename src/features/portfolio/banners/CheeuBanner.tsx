@@ -22,7 +22,7 @@ export function CheeuBanner() {
                         <span className="block whitespace-nowrap text-[4rem] tracking-[-0.28rem]">VR 정신건강 훈련</span>
                         <span className={`block tracking-[0.02em] ${roboto.className}`}>CHEEU. Forest N</span>
                     </tw.Title>
-                    <p className="text-[1.25rem] leading-relaxed tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
+                    <p className="text-[1.3rem] leading-none tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
                         {"폐쇄망 노트북에 설치되는 "}
                         <span style={{ color: C }}>VR 심리치료 훈련</span>
                         {" 의료기기"}

@@ -26,7 +26,7 @@ export function MnaiBanner() {
                         <span className="block whitespace-nowrap text-[4rem] tracking-[-0.28rem]">AI 우울 판정 보조</span>
                         <span className="block whitespace-nowrap text-[4rem] tracking-[-0.28rem]">클라우드형 SaMD</span>
                     </tw.Title>
-                    <p className="text-[1.25rem] leading-relaxed tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
+                    <p className="text-[1.3rem] leading-none tracking-tighter font-medium text-[#191918] m:text-[1rem] m:leading-normal break-keep">
                         <span style={{ color: C }}>심리평가</span>
                         {"와 타액 코르티솔 분석으로 우울·스트레스 상태를 확인"}
                         <br />

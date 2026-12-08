@@ -31,16 +31,6 @@ export const DUTIES = [
     },
 ] as const;
 
-/** IEC 62443-4-2 6개 영역과 항목 수(합 35) */
-export const AREAS = [
-    { k: "IA", t: "식별·인증", n: 8 },
-    { k: "UC", t: "사용 통제", n: 7 },
-    { k: "SI", t: "시스템 무결성", n: 11 },
-    { k: "DC", t: "데이터 기밀성", n: 3 },
-    { k: "TRE", t: "적시 대응", n: 1 },
-    { k: "RA", t: "자원 가용성", n: 5 },
-] as const;
-
 /** 관련 프로젝트 카드. color 는 제품 브랜드 색. score 는 35개 중 적용 항목 수. */
 export const CASES = [
     {
