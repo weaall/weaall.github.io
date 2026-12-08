@@ -313,3 +313,15 @@
     from { transform: translateY(60%); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
 }
+
+/* 홈 데모 진행 막대 */
+@keyframes demoBar {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* 홈 인프라 흐름 — 선이 시작 노드에서 다음 노드로 그려진다(pathLength=1 기준) */
+@keyframes drawLine {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}

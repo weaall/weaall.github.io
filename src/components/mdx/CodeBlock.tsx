@@ -53,7 +53,7 @@ export default function CodeBlock({ className, children }: CodeBlockProps) {
 
     return (
         <div className="code-block group relative my-4">
-            <div className="relative rounded-[10px] bg-[#f7f6f3]" style={{ padding: "18px 20px" }}>
+            <div className="relative rounded-[4px] bg-[#f7f6f3]" style={{ padding: "18px 20px" }}>
                 {/* 우측 상단(호버): 언어 라벨 + 복사 */}
                 <div className="absolute right-2 top-2 z-20 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     {language && <span className="font-mono text-[11px] lowercase text-(--text-muted)">{language}</span>}

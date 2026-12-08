@@ -18,7 +18,7 @@ export function TaskCard({
     children?: ReactNode;
 }) {
     return (
-        <div className={`bg-[#f6f5f4] rounded-xl flex flex-col border-2 border-transparent overflow-hidden p-8 ${className}`}>
+        <div className={`bg-[#f6f5f4] rounded-2xl flex flex-col border-2 border-transparent overflow-hidden p-8 ${className}`}>
             <p className="text-sm font-medium" style={{ color }}>
                 Task {index}.
             </p>

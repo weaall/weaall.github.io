@@ -27,7 +27,7 @@ export function ProveLiteSections() {
                 <div className="w-full flex gap-6 m:flex-col">
                     <div
                         onClick={() => scrollToRef(awsArchRef)}
-                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
+                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
                     >
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2">
@@ -47,7 +47,7 @@ export function ProveLiteSections() {
 
                     <div
                         onClick={() => scrollToRef(appArchRef)}
-                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
+                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
                     >
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2">
@@ -67,7 +67,7 @@ export function ProveLiteSections() {
 
                     <div 
                         onClick={() => scrollToRef(serviceFlowRef)}
-                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
+                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2 p-[1px]">
                                 <LogicIcon color="#416bac" />
@@ -88,7 +88,7 @@ export function ProveLiteSections() {
                 <div className="w-full flex gap-6 m:flex-col">
                     <div
                         onClick={() => scrollToRef(userLayoutRef)}
-                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
+                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
                     >
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2">
@@ -108,7 +108,7 @@ export function ProveLiteSections() {
 
                     <div
                         onClick={() => scrollToRef(adminLayoutRef)}
-                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
+                        className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group"
                     >
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2">
@@ -126,7 +126,7 @@ export function ProveLiteSections() {
                         </div>
                     </div>
 
-                    <div className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
+                    <div className="w-1/3 h-[22rem] bg-[#f6f5f4] m:w-full rounded-2xl flex flex-col border-2 border-transparent overflow-hidden cursor-pointer group">
                         <div className="w-full h-1/2 flex flex-col p-8">
                             <div className="w-8 h-8 mb-2">
                                 <EtcIcon color="#416bac" />
@@ -145,27 +145,26 @@ export function ProveLiteSections() {
                 </div>
             </div>
 
-            <div ref={awsArchRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={awsArchRef}  className="pt-20">
                 <SystemArchitecture />
             </div>
 
-            <div ref={appArchRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={appArchRef} className="pt-20">
                 <ApplicationArchitecture/>
             </div>
 
-            <div ref={serviceFlowRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={serviceFlowRef} className="pt-20">
                 <ServiceFlow/>
             </div>
 
-            <div ref={userLayoutRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={userLayoutRef} className="pt-20">
                 <UserLayout />
             </div>
 
-            <div ref={adminLayoutRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <p className="text-center text-[14px] font-semibold text-[#416bac]">관리자 웹 레이아웃</p>
-                <h2 className="mt-2 break-keep pb-8 text-center text-[2.625rem] font-bold leading-[3rem] tracking-[-0.09375rem] text-black/95 m:text-[1.75rem] m:leading-tight">고객사 · 평가 · 결과를 관리하는 콘솔</h2>
-                <div className="rounded-xl bg-[#f6f5f4] p-6 m:p-3">
-                    <img className="w-full rounded-lg border border-[#e9e9e7] object-contain" src="/assets/portfolio/prove-lite/admin_layout_origin.png" alt="PROVE Lite 관리자 웹 레이아웃" />
+            <div ref={adminLayoutRef} className="pt-20">
+                <h2 className="text-[2.625rem] text-[#191918] text-left font-bold tracking-[-0.09375rem]">관리자 웹 레이아웃</h2>
+                <div className="w-full h-auto">
+                    <img className="object-full w-full rounded-xl" src="/assets/portfolio/prove-lite/admin_layout_origin.png" alt="" />
                 </div>
             </div>
         </div>

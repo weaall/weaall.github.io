@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, DatabaseIcon, PackageIcon, PipelineIcon, ShieldIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, CheckList, FactGrid, OverviewCard, OverviewGrid, FeatureRow, SectionTitle, StepFlow } from "@/features/portfolio/components";
+import { ArchDiagram, CheckList, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, StepFlow, TaskCard } from "@/features/portfolio/components";
 
 const C = "#2f7d46";
 
@@ -135,93 +135,84 @@ export function CheeuSections() {
             </OverviewGrid>
 
             {/* 시스템 아키텍처 */}
-            <div ref={systemRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="시스템 아키텍처"
-                    title="인터넷 없는 병원 안에서 스스로 도는 컨테이너"
-                    desc="설치 파일에 담긴 이미지만으로 기동합니다. DB와 캐시는 밖으로 열지 않고, 기기마다 비밀값을 따로 만듭니다."
-                    visual={<img className="w-full object-contain" src="/assets/portfolio/cheeu/architecture.png" alt="CHEEU. Forest N 소프트웨어 시스템 구성" />}
-                    points={[
-                        { title: "폐쇄망 런타임 구성", items: ["설치 파일 내 이미지만 사용", "DB · 캐시 외부 비노출", "기기별 비밀값 생성 · 잠금 · 누락 시 기동 차단"] },
-                        { title: "폐쇄망 TLS 구성", items: ["설치 시 사설 인증서 등록", "IP 변경 시 인증서 재발급", "VR 기기용 평문 경로 최소화"] },
-                        { title: "실행 시 자동 점검", items: ["설정 · 이미지 해시 검증", "인증서 재발급 · 환경 점검", "백업 후 서비스 기동"] },
-                    ]}
-                />
+            <div ref={systemRef} className="pt-20">
+                <SectionTitle>시스템 아키텍처</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="폐쇄망 설치형 컨테이너 아키텍처" desc="변경허가 제출용 구성요소 모듈표">
+                        <img className="w-full object-contain" src="/assets/portfolio/cheeu/architecture.png" alt="CHEEU. Forest N 소프트웨어 시스템 구성" />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="폐쇄망 런타임 구성" bullets={["설치 파일 내 이미지만 사용", "DB · 캐시 외부 비노출", "기기별 비밀값 생성 · 잠금", "비밀값 누락 시 기동 차단"]} />
+                        <TaskCard index={2} color={C} title="폐쇄망 TLS 구성" bullets={["설치 시 사설 인증서 등록", "IP 변경 시 인증서 재발급", "VR 기기용 평문 경로 최소화"]} />
+                        <TaskCard index={3} color={C} title="실행 시 자동 점검" bullets={["설정 · 이미지 해시 검증", "인증서 재발급 · 환경 점검", "백업 후 서비스 기동"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 빌드 파이프라인 */}
-            <div ref={buildRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    reverse
-                    color={C}
-                    label="빌드 · 패키징"
-                    title="명령 하나로 빌드 · 서명 · 검증까지"
-                    desc="흩어져 있던 빌드 스크립트를 하나로 모으고, 단계마다 검증을 넣어 산출물 해시까지 남깁니다."
-                    visual={<StepFlow color={C} steps={buildSteps} />}
-                    points={[
-                        { title: "빌드 진입점 단일화", items: ["분리된 빌드 스크립트 통합", "단계별 검증 삽입", "설치 파일 단독 · 재검증 옵션"] },
-                        { title: "빌드 자동 검증", items: ["빌드 도구 · 인증서 지문 사전 확인", "서명 · 버전 · 태그 사후 검증", "산출물 해시 출력"] },
-                        { title: "SOUP · 라이선스 관리", items: ["베이스 이미지 버전 고정", "고지문 · 부품 목록 동봉", "라이선스 이슈 식별 · 기록"] },
-                    ]}
-                    below={
-                        <FactGrid
-                            color={C}
-                            facts={[
-                                { value: "1.2 GB", label: "이미지 · 런타임 · 선행 구성요소 포함 설치 파일" },
-                                { value: "15~20분", label: "전체 빌드 · 설치 파일 단독 약 6분" },
-                                { value: "22항목", label: "빌드 전 회귀 테스트" },
-                                { value: "5개", label: "산출물 및 해시 목록" },
-                            ]}
-                        />
-                    }
-                />
+            <div ref={buildRef} className="pt-20">
+                <SectionTitle>빌드 · 패키징</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="설치 파일 빌드 · 서명 · 검증 자동화">
+                        <StepFlow color={C} steps={buildSteps} />
+                    </DiagramPanel>
+                    <FactGrid
+                        color={C}
+                        facts={[
+                            { value: "1.2 GB", label: "이미지 · 런타임 · 선행 구성요소 포함 설치 파일" },
+                            { value: "15~20분", label: "전체 빌드 · 설치 파일 단독 약 6분" },
+                            { value: "22항목", label: "빌드 전 회귀 테스트" },
+                            { value: "5개", label: "산출물 및 해시 목록" },
+                        ]}
+                    />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="빌드 진입점 단일화" bullets={["분리된 빌드 스크립트 통합", "단계별 검증 삽입", "설치 파일 단독 · 재검증 옵션"]} />
+                        <TaskCard index={2} color={C} title="빌드 자동 검증" bullets={["빌드 도구 · 인증서 지문 사전 확인", "서명 · 버전 · 태그 사후 검증", "산출물 해시 출력"]} />
+                        <TaskCard index={3} color={C} title="SOUP · 라이선스 관리" bullets={["베이스 이미지 버전 고정", "고지문 · 부품 목록 동봉", "라이선스 이슈 식별 · 기록"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 업데이트 · 무결성 */}
-            <div ref={updateRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="오프라인 업데이트"
-                    title="서명 · 버전 · 해시 3단계 검증, 실패하면 자동 롤백"
-                    desc="오프라인으로 들어온 갱신 파일도 그대로 믿지 않습니다. 다음 실행 때 검증을 통과해야만 적용합니다."
-                    visual={<StepFlow color={C} steps={updateSteps} />}
-                    points={[
-                        { title: "설치 · 갱신 경로 분리", items: ["신규 설치 · 갱신 파일 분리", "다음 실행 시 검증 후 적용"] },
-                        { title: "설치 상태 단일 관리", items: ["버전 · 빌드 · 경로 통합 기록", "적용 · 롤백 이력 추적"] },
-                        { title: "위변조 회귀 테스트", items: ["변조 · 타 서명 · 무서명 파일 거부", "시스템 명령 절대 경로 호출"] },
-                    ]}
-                />
+            <div ref={updateRef} className="pt-20">
+                <SectionTitle>오프라인 업데이트</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="서명 · 버전 · 해시 3단계 검증 및 자동 롤백">
+                        <StepFlow color={C} steps={updateSteps} />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="설치 · 갱신 경로 분리" bullets={["신규 설치 · 갱신 파일 분리", "다음 실행 시 검증 후 적용"]} />
+                        <TaskCard index={2} color={C} title="설치 상태 단일 관리" bullets={["버전 · 빌드 · 경로 통합 기록", "적용 · 롤백 이력 추적"]} />
+                        <TaskCard index={3} color={C} title="위변조 회귀 테스트" bullets={["변조 · 타 서명 · 무서명 파일 거부", "시스템 명령 절대 경로 호출"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 데이터 보호 */}
-            <div ref={dataRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    reverse
-                    color={C}
-                    label="데이터 보호 · 백업"
-                    title="봉투 암호화와 복원까지 확인한 백업"
-                    desc="환자 정보는 저장 시 자동 암호화하고, 백업은 실제로 복원되는지 검증한 뒤 보관합니다."
-                    visual={
+            <div ref={dataRef} className="pt-20">
+                <SectionTitle>데이터 보호 · 백업</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="봉투 암호화 · 검증된 백업">
                         <ArchDiagram
                             color={C}
                             groups={[
                                 { title: "키 계층", nodes: [{ label: "마스터 키", sub: "설치 시 생성", tone: "dark" }, { label: "데이터 키", sub: "DB 보관", tone: "brand" }] },
                                 { title: "보호 대상", nodes: [{ label: "환자 개인정보", tone: "soft" }, { label: "음성 · 전사문", tone: "soft" }] },
-                                { title: "백업 · 복구", nodes: [{ label: "7세대 보관" }, { label: "복원 검증" }, { label: "동의 후 복구" }] },
+                                { title: "백업", nodes: [{ label: "7세대 보관" }, { label: "복원 검증" }] },
+                                { title: "복구", nodes: [{ label: "손상 진단" }, { label: "동의 후 복구" }] },
                             ]}
                         />
-                    }
-                    points={[
-                        { title: "봉투 암호화", items: ["상위 키 기반 데이터 키 보호", "환자 정보 저장 시 자동 암호화", "VR 기기 전송 시 마스킹"] },
-                        { title: "검증된 백업", items: ["실행 시 자동 덤프 생성", "복원 가능 여부 검증", "7세대 보관"] },
-                        { title: "손상 감지 · 복구", items: ["손상 시점 안내 · 동의 후 복구", "DB 장애 시 감사로그 파일 기록"] },
-                    ]}
-                />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="봉투 암호화" bullets={["상위 키 기반 데이터 키 보호", "환자 정보 저장 시 자동 암호화", "VR 기기 전송 시 마스킹"]} />
+                        <TaskCard index={2} color={C} title="검증된 백업" bullets={["실행 시 자동 덤프 생성", "복원 가능 여부 검증", "7세대 보관"]} />
+                        <TaskCard index={3} color={C} title="손상 감지 · 복구" bullets={["손상 시점 안내 · 동의 후 복구", "DB 장애 시 감사로그 파일 기록"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 사이버보안 */}
-            <div ref={securityRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={securityRef} className="pt-20">
                 <SectionTitle>사이버보안 시험성적서</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid
@@ -238,17 +229,34 @@ export function CheeuSections() {
             </div>
 
             {/* 관리자 웹 */}
-            <div ref={adminRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="관리자 웹 · AI 노트"
-                    title="환자 · 기기 · 훈련을 한 화면에서"
-                    desc="기기 페어링, 훈련 세션 실시간 제어, 결과 조회와 비식별 인쇄 리포트까지 웹에서 처리합니다."
-                    visual={<img className="w-full object-contain" src="/assets/portfolio/cheeu/login.png" alt="CHEEU. Forest N 관리자 웹 로그인" />}
-                    points={[
-                        { title: "오프라인 음성 전사", items: ["VR 녹음 → 기기 내 전사 → 암호화 저장", "전사 실패 시 원본 음성 보존", "외부 전송 없는 개인정보 보호"] },
-                    ]}
-                />
+            <div ref={adminRef} className="pt-20">
+                <SectionTitle>관리자 웹 · AI 노트</SectionTitle>
+                <div className="flex gap-6 m:flex-col">
+                    <div className="w-3/5 m:w-full">
+                        <DiagramPanel title="환자 · 기기 · 훈련 관리" desc="기기 페어링 · 훈련 세션 실시간 제어 · 결과 조회 · 비식별 인쇄 리포트">
+                            <img className="w-full object-contain" src="/assets/portfolio/cheeu/login.png" alt="CHEEU. Forest N 로그인" />
+                        </DiagramPanel>
+                    </div>
+                    <div className="w-2/5 m:w-full flex">
+                        <TaskCard index={1} color={C} title="오프라인 음성 전사" className="w-full">
+                            <div className="mt-4 flex flex-col gap-4">
+                                <ArchDiagram
+                                    color={C}
+                                    groups={[
+                                        { nodes: [{ label: "VR 녹음", tone: "dark" }] },
+                                        { nodes: [{ label: "기기 내 전사", tone: "brand" }] },
+                                        { nodes: [{ label: "암호화 저장", tone: "soft" }] },
+                                    ]}
+                                />
+                                <ul className="text-[#191918] text-base list-disc pl-5 space-y-1 break-keep">
+                                    <li>기기 내 오프라인 음성 변환</li>
+                                    <li>전사 실패 시 원본 음성 보존</li>
+                                    <li>외부 전송 없는 개인정보 보호</li>
+                                </ul>
+                            </div>
+                        </TaskCard>
+                    </div>
+                </div>
             </div>
 
             <div className="pt-16">

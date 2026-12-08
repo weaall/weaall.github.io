@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { AdminLayoutIcon, CodeIcon, LicenseIcon, PipelineIcon, ShieldIcon, UserLayoutIcon } from "@/components/ui/icons/PortfolioIcons";
+import { CodeIcon, LicenseIcon, PipelineIcon, ShieldIcon, UserLayoutIcon } from "@/components/ui/icons/PortfolioIcons";
 import {
-    ArchDiagram,
     DiagramPanel,
     FactGrid,
-    FeatureRow,
     FlowIcon,
     IconRow,
     LinkCard,
@@ -19,6 +17,7 @@ import {
     StepFlow,
     TaskCard,
 } from "@/features/portfolio/components";
+import { MnaiAppArch } from "./MnaiAppArch";
 
 const C = "#1d6f8f";
 
@@ -38,7 +37,7 @@ const ncpServices: FlowIcon[] = [
     { src: ncp("object-storage"), label: "Object Storage", sub: "리포트 · 로그 · 증적" },
     { src: ncp("kms"), label: "KMS", sub: "봉투 암호화 키" },
     { src: ncp("anti-ddos"), label: "Anti-DDoS", sub: "경계 방어" },
-    { src: ncp("acg"), label: "ACG", sub: "필수 포트만 허용" },
+    { src: ncp("security-monitoring"), label: "Security Monitoring", sub: "이벤트 감시" },
 ];
 
 /**
@@ -72,33 +71,14 @@ const surveyShots = [
     { src: shot("10"), label: "완료 · 타액 채취" },
 ];
 
-/* ---------------- 다이어그램 데이터 ---------------- */
-
-const appGroups = [
-    {
-        title: "프론트엔드",
-        nodes: [{ label: "설문 웹", sub: "본인인증" }, { label: "대시보드", sub: "역할별 권한" }],
-    },
-    {
-        title: "API 서버",
-        boxed: true,
-        grow: 1.4,
-        nodes: [
-            { label: "인증 · 권한", sub: "토큰 · 계정 잠금", tone: "soft" as const },
-            { label: "도메인 모듈", sub: "설문 · 호르몬 · 결과 · 정산", tone: "brand" as const },
-            { label: "감사로그 기본 적용", tone: "soft" as const },
-        ],
-    },
-    {
-        title: "리포트 서버",
-        boxed: true,
-        nodes: [{ label: "채점 엔진" }, { label: "지표 매핑", tone: "soft" as const }, { label: "PDF 생성" }],
-    },
-    {
-        title: "AI 서버",
-        boxed: true,
-        nodes: [{ label: "모델 번들", sub: "해시 고정", tone: "brand" as const }, { label: "기여도 계산" }],
-    },
+/** KS X IEC 62443-4-2 영역별 항목 — 시험성적서 글(mnai-security-test)과 같은 숫자 */
+const securityAreas = [
+    { code: "IA", name: "식별 · 인증", total: 8, na: 0, keys: ["5회 실패 30분 잠금", "90일 재설정"] },
+    { code: "UC", name: "사용 통제", total: 7, na: 0, keys: ["PBAC 최소권한", "실시간 감사로그"] },
+    { code: "SI", name: "시스템 무결성", total: 11, na: 3, keys: ["TLS 1.3", "SHA-256 다이제스트", "Falco · WAF"] },
+    { code: "DC", name: "데이터 기밀성", total: 3, na: 0, keys: ["AES-256", "비식별화"] },
+    { code: "TRE", name: "적시 대응", total: 1, na: 0, keys: ["감사로그 읽기전용"] },
+    { code: "RA", name: "자원 가용성", total: 5, na: 0, keys: ["Anti-DDoS", "PITR 백업", "443만 허용"] },
 ];
 
 /* ---------------- 컴포넌트 ---------------- */
@@ -133,18 +113,7 @@ export function MnaiSections() {
                     title="어플리케이션 아키텍처"
                     description="Next.js · NestJS 기반, 5개 서비스로 분리된 웹 애플리케이션"
                     onClick={() => scrollTo(appRef)}
-                    preview={
-                        <ArchDiagram
-                            compact
-                            color={C}
-                            groups={[
-                                { nodes: [{ label: "웹" }] },
-                                { nodes: [{ label: "API", tone: "brand" }] },
-                                { nodes: [{ label: "리포트", tone: "soft" }] },
-                                { nodes: [{ label: "AI", tone: "dark" }] },
-                            ]}
-                        />
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_app_arch.png" alt="어플리케이션 아키텍처" />}
                 />
                 <OverviewCard
                     icon={PipelineIcon}
@@ -157,18 +126,10 @@ export function MnaiSections() {
                 <OverviewCard
                     icon={UserLayoutIcon}
                     color={C}
-                    title="사용자 레이아웃"
-                    description="모바일 웹 기반 178문항 자가 설문 평가 서비스"
+                    title="사용자 · 관리자 화면"
+                    description="모바일 178문항 자가 설문과 역할별 권한 기반 관리자 대시보드"
                     onClick={() => scrollTo(userRef)}
-                    preview={<img className="w-full object-cover object-top" src={shot("07")} alt="설문 문항 화면" />}
-                />
-                <OverviewCard
-                    icon={AdminLayoutIcon}
-                    color={C}
-                    title="관리자 대시보드"
-                    description="역할별 권한 기반 검사 진행 · 결과지 관리 대시보드"
-                    onClick={() => scrollTo(adminRef)}
-                    preview={<img className="w-full rounded-md object-cover object-top-left" src={dash("home")} alt="Minds. NAVI AI 관리자 대시보드" />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_screens.png" alt="설문 화면과 관리자 대시보드" />}
                 />
                 <OverviewCard
                     icon={ShieldIcon}
@@ -203,73 +164,102 @@ export function MnaiSections() {
             </OverviewGrid>
 
             {/* 시스템 아키텍처 */}
-            <div ref={systemRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="시스템 아키텍처"
-                    title="네이버 클라우드 NKS 위에 보안과 관측성을 함께 설계"
-                    desc="CSAP 인증 클라우드 위에서 워크로드·데이터·키·로그를 관리형 서비스로 나누고, 운영 증적은 자동으로 남깁니다."
-                    visual={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_ncp_arch_origin.png" alt="Minds. NAVI AI NCP 아키텍처" />}
-                    points={[
-                        { title: "관측성 및 경보 체계", items: ["응답 시간 · 에러율 · 자원 모니터링", "전 서비스 로그 통합 검색", "모델 이상 · 배포 실패 알림 통합", "Falco 침입 탐지 · 즉시 알림"] },
-                        { title: "운영 증적 자동화", items: ["악성코드 정기 검사", "로그 일일 아카이브 · 장기 보관", "배포 매니페스트 자동 기록"] },
-                        { title: "개발 · 운영 동일 구성", items: ["환경별 분기 없는 단일 코드", "클라우드 · 보안 설정만 분리", "WAF · ACG 방화벽 적용", "관리형 DB 이중화(Master · Standby)"] },
-                    ]}
-                    below={
-                        <DiagramPanel title="사용 중인 네이버 클라우드 서비스">
-                            <IconRow items={ncpServices} color={C} />
-                        </DiagramPanel>
-                    }
-                />
+            <div ref={systemRef} className="pt-20">
+                <SectionTitle>시스템 아키텍처</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="네이버 클라우드 NKS 아키텍처">
+                        <img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_ncp_arch_origin.png" alt="Minds. NAVI AI NCP 아키텍처" />
+                    </DiagramPanel>
+                    <DiagramPanel title="사용 중인 네이버 클라우드 서비스">
+                        <IconRow items={ncpServices} color={C} />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard
+                            index={1}
+                            color={C}
+                            title="관측성 및 경보 체계"
+                            bullets={["응답 시간 · 에러율 · 자원 모니터링", "전 서비스 로그 통합 검색", "모델 이상 · 배포 실패 알림 통합"]}
+                        />
+                        <TaskCard
+                            index={2}
+                            color={C}
+                            title="운영 증적 자동화"
+                            bullets={["악성코드 정기 검사", "로그 일일 아카이브 · 장기 보관", "배포 매니페스트 자동 기록"]}
+                        />
+                        <TaskCard
+                            index={3}
+                            color={C}
+                            title="개발 · 운영 동일 구성"
+                            bullets={["환경별 분기 없는 단일 코드", "클라우드 · 보안 설정만 분리", "운영 환경 방화벽 · 관리형 DB 적용"]}
+                        />
+                    </div>
+                </div>
             </div>
 
             {/* 어플리케이션 아키텍처 */}
-            <div ref={appRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    reverse
-                    color={C}
-                    label="어플리케이션 아키텍처"
-                    title="Next.js · NestJS 기반 5개 서비스 분리"
-                    desc="설문·대시보드 프론트와 API·리포트·AI 서버를 나눠, 개인정보와 판정 모델을 각자의 경계 안에서 다룹니다."
-                    visual={<ArchDiagram color={C} groups={appGroups} />}
-                    points={[
-                        { title: "개인정보 봉투 암호화", items: ["이름 · 연락처 필드 단위 암호화", "KMS 상위 키 기반 키 보호", "기동 시 1회 복호 · 메모리 보관", "암호화 필드 검색용 인덱스"] },
-                        { title: "감사로그 기본 적용", items: ["전 라우트 감사로그 기본 적용", "권한 · 계정 변경 이력 관리", "응답 · 오류 규격 통일"] },
-                        { title: "호르몬 데이터 파이프라인", items: ["채취 시점별 결과 누적 보관", "엑셀 일괄 업로드 지원", "최신 측정값 기준 채점"] },
-                    ]}
-                />
+            <div ref={appRef} className="pt-20">
+                <SectionTitle>어플리케이션 아키텍처</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="Next.js · NestJS 기반 서비스 분리 아키텍처">
+                        <MnaiAppArch />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard
+                            index={1}
+                            color={C}
+                            title="개인정보 봉투 암호화"
+                            bullets={["이름 · 연락처 필드 단위 암호화", "KMS 상위 키 기반 키 보호", "기동 시 1회 복호 · 메모리 보관", "암호화 필드 검색용 인덱스"]}
+                        />
+                        <TaskCard index={2} color={C} title="감사로그 기본 적용" bullets={["전 라우트 감사로그 기본 적용", "권한 · 계정 변경 이력 관리", "응답 · 오류 규격 통일"]} />
+                        <TaskCard index={3} color={C} title="호르몬 데이터 파이프라인" bullets={["채취 시점별 결과 누적 보관", "엑셀 일괄 업로드 지원", "최신 측정값 기준 채점"]} />
+                    </div>
+                </div>
             </div>
 
             {/* GitOps */}
-            <div ref={gitopsRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="GitOps 배포"
-                    title="서명과 다이제스트로 검증된 변경만 운영에 반영"
-                    desc="ArgoCD가 서명된 커밋만 받아들이고, 이미지는 태그가 아닌 내용 해시로 고정해 실제로 무엇이 도는지 증명합니다."
-                    visual={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_gitops_deploy_origin.png" alt="Minds. NAVI AI GitOps 배포 파이프라인" />}
-                    points={[
-                        { title: "진본성 · 서명된 변경만", items: ["신뢰 키로 GPG 서명한 커밋·매니페스트만 통과", "누가 무엇을 바꿨는지 서명으로 보증", "미서명 · 위변조 커밋은 거부하고 알림"] },
-                        { title: "무결성 · 다이제스트 고정", items: ["태그가 아닌 내용 해시(다이제스트)로 이미지 고정", "내용이 조금이라도 다르면 내려받기 자체가 실패", "운영 클러스터에는 동일 다이제스트만 반영"] },
-                        { title: "검증 · 실제 배포 확인", items: ["파드의 이미지 ID로 실제 무엇이 도는지 확인", "CI 초록불이 배포는 아니다 — 서명·검증까지 통과해야 반영", "재시작해도 고정된 다이제스트 그대로 진본 유지"] },
-                    ]}
-                />
+            <div ref={gitopsRef} className="pt-20">
+                <SectionTitle>GitOps 배포</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="배포 파이프라인">
+                        <img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_gitops_deploy_origin.png" alt="Minds. NAVI AI GitOps 배포 파이프라인" />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard
+                            index={1}
+                            color={C}
+                            title="진본성 · 서명된 변경만"
+                            bullets={["신뢰 키로 GPG 서명한 커밋·매니페스트만 통과", "누가 무엇을 바꿨는지 서명으로 보증", "미서명 · 위변조 커밋은 거부하고 알림"]}
+                        />
+                        <TaskCard
+                            index={2}
+                            color={C}
+                            title="무결성 · 다이제스트 고정"
+                            bullets={["태그가 아닌 내용 해시(다이제스트)로 이미지 고정", "내용이 조금이라도 다르면 내려받기 자체가 실패", "동일 다이제스트만 클러스터에 반영"]}
+                        />
+                        <TaskCard
+                            index={3}
+                            color={C}
+                            title="검증 · 실제 배포 확인"
+                            bullets={["파드의 이미지 ID로 실제 무엇이 도는지 확인", "CI 초록불이 배포는 아니다 — 서명·검증까지 통과해야 반영", "재시작해도 고정된 다이제스트 그대로 진본 유지"]}
+                        />
+                    </div>
+                </div>
             </div>
 
             {/* 사용자 레이아웃 */}
-            <div ref={userRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={userRef} className="pt-20">
                 <SectionTitle>사용자 레이아웃</SectionTitle>
                 <ScreenRow shots={surveyShots} />
             </div>
 
             {/* 관리자 대시보드 */}
-            <div ref={adminRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={adminRef} className="pt-20">
                 <SectionTitle>관리자 대시보드</SectionTitle>
                 <ScreenSwitcher shots={dashShots} color={C} />
             </div>
 
             {/* 사이버보안 */}
-            <div ref={securityRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={securityRef} className="pt-20">
                 <SectionTitle>사이버보안</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid
@@ -281,6 +271,37 @@ export function MnaiSections() {
                             { value: "자체 작성", label: "사이버보안 시험성적서" },
                         ]}
                     />
+                    <DiagramPanel title="KS X IEC 62443-4-2 영역별 적용" desc="35개 항목 중 32개 적용 · SI 3개는 물리 · 부팅 무결성 항목이라 해당 없음">
+                        <div className="grid grid-cols-3 gap-4 m:grid-cols-1">
+                            {securityAreas.map((a) => (
+                                <div key={a.code} className="flex flex-col gap-3 rounded-xl border border-[#ededeb] p-5">
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                            <span className="rounded-md px-2 py-0.5 text-[12px] font-bold text-white" style={{ background: C }}>
+                                                {a.code}
+                                            </span>
+                                            <span className="text-[15px] font-bold text-[#191918]">{a.name}</span>
+                                        </div>
+                                        <span className="text-[13px] font-semibold" style={{ color: C }}>
+                                            {a.total - a.na} / {a.total}
+                                        </span>
+                                    </div>
+                                    <div className="flex gap-1">
+                                        {Array.from({ length: a.total }, (_, i) => (
+                                            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < a.total - a.na ? C : "#e9e9e7" }} />
+                                        ))}
+                                    </div>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {a.keys.map((k) => (
+                                            <span key={k} className="rounded-full bg-[#f1f6f8] px-2.5 py-1 text-[12px] text-[#37352f]">
+                                                {k}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </DiagramPanel>
                     <LinkCard
                         color={C}
                         href="/post/mnai-security-test"
@@ -288,18 +309,11 @@ export function MnaiSections() {
                         title="마인즈내비 AI 사이버보안 시험성적서"
                         desc="35개 항목별 요구사항 · 판정 · 구현 요약"
                     />
-                    <LinkCard
-                        color={C}
-                        href="/post/mnai-tta-cloud-test"
-                        tag="TTA 공인 시험 · 인허가용"
-                        title="클라우드 SaMD 사이버보안 시험, 무엇을 어떻게 받았나"
-                        desc="TTA 시험 환경 · 도구 · 클라우드 증빙 (결과서 초안 기준)"
-                    />
                 </div>
             </div>
 
             {/* 품목허가 · DGMP */}
-            <div ref={licenseRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={licenseRef} className="pt-20">
                 <SectionTitle>품목허가 · DGMP</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid

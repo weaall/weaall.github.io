@@ -3,7 +3,7 @@ export function CheckList({ items, color }: { items: { t: string; d: string }[];
     return (
         <ul className="grid grid-cols-2 gap-3 m:grid-cols-1">
             {items.map((it) => (
-                <li key={it.t} className="flex gap-3 rounded-xl bg-[#f6f5f4] p-5">
+                <li key={it.t} className="flex gap-3 rounded-2xl bg-[#f6f5f4] p-5">
                     <span
                         className="mt-0.5 shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
                         style={{ background: `color-mix(in srgb, ${color} 14%, #fff)` }}

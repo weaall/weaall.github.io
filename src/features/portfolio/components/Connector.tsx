@@ -7,33 +7,34 @@ import { tone } from "./tokens";
  * 데스크톱은 오른쪽 화살표, 모바일(m:)은 세로로 쌓이므로 아래 화살표로 바꾼다.
  * compact(카드 미리보기)에서는 모바일에서도 가로를 유지한다.
  */
-export function Connector({ compact = false }: { compact?: boolean }) {
+/** on: 흐름이 지나가는 중이면 그 색으로 칠한다 */
+export function Connector({ compact = false, on }: { compact?: boolean; on?: string }) {
     return (
         <>
             <div className={`shrink-0 ${compact ? "" : "m:hidden"}`}>
-                <ArrowRight />
+                <ArrowRight c={on} />
             </div>
             {!compact && (
                 <div className="hidden m:block shrink-0">
-                    <ArrowDown />
+                    <ArrowDown c={on} />
                 </div>
             )}
         </>
     );
 }
 
-function ArrowRight() {
+function ArrowRight({ c }: { c?: string }) {
     return (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-            <path d="M3 10h13M11 5l5 5-5 5" stroke={tone.arrow} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 10h13M11 5l5 5-5 5" stroke={c ?? tone.arrow} strokeWidth="1.8" className="transition-[stroke] duration-500" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
 }
 
-function ArrowDown() {
+function ArrowDown({ c }: { c?: string }) {
     return (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-            <path d="M10 3v13M5 11l5 5 5-5" stroke={tone.arrow} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M10 3v13M5 11l5 5 5-5" stroke={c ?? tone.arrow} strokeWidth="1.8" className="transition-[stroke] duration-500" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
 }

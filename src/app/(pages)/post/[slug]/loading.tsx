@@ -13,29 +13,24 @@ export default function Loading() {
             {/* 드로워(열린 상태) 스켈레톤 */}
             <DrawerSkeleton />
 
-            {/* 본문: MDXContent와 동일하게 712 컬럼을 중앙 정렬 + py-16 */}
-            <div className="flex flex-1 justify-center px-10 py-16 m:px-4">
-                <div className="w-[712px] max-w-full m:w-full">
-                    {/* 커버 + 아이콘(겹침) — PostTitle 커버 레이아웃과 동일 */}
-                    <div className="relative mb-8">
-                        <Bar className="h-[400px] w-[700px] max-w-full rounded-2xl m:h-56" />
-                        {/* 아이콘(56) — 흰 테두리로 커버와 분리, pulse 없이 불투명 단색 */}
-                        <div className="absolute -bottom-5 left-2 h-14 w-14 rounded-[12px] bg-[#e3e2df] ring-4 ring-(--page-bg)" />
-                    </div>
-
-                    {/* 카테고리 · 날짜 칩 */}
-                    <div className="mb-1 flex gap-2">
-                        <Bar className="h-[26px] w-24 rounded-md" />
-                        <Bar className="h-[26px] w-20 rounded-md" />
-                    </div>
+            {/* 본문: MDXContent와 동일하게 720 컬럼 중앙 정렬 */}
+            <div className="flex flex-1 justify-center px-10 pt-16 pb-24 m:px-4 m:pt-10">
+                <div className="w-full max-w-[720px]">
+                    {/* 커버(280) + 아이콘(78, 커버에 39px 겹침) — PostTitle과 동일 */}
+                    <Bar className="h-[280px] w-full rounded-[4px] m:h-[180px]" />
+                    <div className="relative -mt-[39px] mb-2 ml-1 h-[78px] w-[78px] rounded-[14px] bg-[#e3e2df] ring-4 ring-(--page-bg)" />
                     {/* 제목 (text-40) */}
-                    <Bar className="mt-[11px] h-9 w-3/4" />
-                    {/* 태그 */}
-                    <div className="mt-3 flex gap-1.5">
-                        <Bar className="h-5 w-14 rounded-md" />
-                        <Bar className="h-5 w-16 rounded-md" />
-                        <Bar className="h-5 w-12 rounded-md" />
+                    <Bar className="mt-2 h-10 w-3/4" />
+                    {/* 속성 행: 카테고리 · 작성일 · 태그 */}
+                    <div className="mt-5 space-y-3">
+                        {[24, 20, 32].map((w, i) => (
+                            <div key={i} className="flex gap-2">
+                                <Bar className="h-5 w-[140px] m:w-[100px]" />
+                                <Bar className="h-5" style={{ width: `${w * 4}px` }} />
+                            </div>
+                        ))}
                     </div>
+                    <div className="mt-5 h-px w-full bg-[#ecebe9]" />
 
                     {/* 본문 라인 */}
                     <div className="mt-10 space-y-3">

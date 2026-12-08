@@ -3,7 +3,7 @@ export function FactGrid({ facts, color }: { facts: { value: string; label: stri
     return (
         <div className="grid gap-4 grid-cols-4 m:grid-cols-2">
             {facts.map((f) => (
-                <div key={f.label} className="bg-[#f6f5f4] rounded-xl p-6 flex flex-col gap-1">
+                <div key={f.label} className="bg-[#f6f5f4] rounded-2xl p-6 flex flex-col gap-1">
                     <span className="text-[1.75rem] font-bold tracking-tight leading-none break-keep" style={{ color }}>
                         {f.value}
                     </span>

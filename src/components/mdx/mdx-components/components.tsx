@@ -184,11 +184,16 @@ export function Column({ children }: { children?: React.ReactNode }) {
     return <div className="min-w-0 flex-1">{children}</div>;
 }
 
-// 인용/근거 등 감싸는 콜아웃 박스 (코드블록처럼 은은한 박스)
+// 인용(>)은 근거·고지 같은 보조 설명이라 노션 콜아웃 블록으로 렌더 (아이콘 + 옅은 회색 박스)
 export function Blockquote({ children }: { children?: React.ReactNode }) {
     return (
-        <blockquote className="my-3 rounded-lg bg-[#f4f3f1] px-4 py-3 text-[14px] leading-relaxed text-(--text-muted) [&>p]:my-0">
-            {children}
+        <blockquote className="my-2 flex gap-2.5 rounded-[4px] bg-[#f1f1ef] py-4 pr-4 pl-3 text-[15px] leading-[1.6] text-black/60 [&_p]:p-0 [&_p]:text-[15px] [&_p]:text-black/60">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden className="mt-[2px] shrink-0 text-black/40">
+                <circle cx="10" cy="10" r="7.25" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M10 9v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <circle cx="10" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+            <div className="min-w-0 flex-1">{children}</div>
         </blockquote>
     );
 }

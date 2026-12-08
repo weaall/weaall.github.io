@@ -28,7 +28,7 @@ type ProductCardProps = {
 /** 제품 카드 — 위는 이름, 아래는 실제 화면 위에 로고를 올린 미리보기. */
 function ProductCard({ href, tag, title, color, backdrop, backdropOpacity = 0.6, veil, logo, logoW }: ProductCardProps) {
     return (
-        <a href={href} className="group flex h-[28rem] w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-white shadow">
+        <a href={href} className="group flex h-[28rem] w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[#e9e9e7] bg-white transition-shadow hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.12)]">
             <div className="flex flex-col gap-2 p-6">
                 <span className="text-base">{tag}</span>
                 <div className="flex w-full items-center justify-between gap-3">
@@ -90,7 +90,7 @@ export function PortfolioListBanner() {
             </div>
 
             <div className="flex w-full gap-8 pt-12 m:pt-8">
-                <a href="/portfolio/medsec" className="group flex h-[28rem] w-full cursor-pointer overflow-hidden rounded-xl bg-white shadow m:h-auto m:flex-col">
+                <a href="/portfolio/medsec" className="group flex h-[28rem] w-full cursor-pointer overflow-hidden rounded-xl border border-[#e9e9e7] bg-white transition-shadow hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.12)] m:h-auto m:flex-col">
                     <div className="flex w-1/3 p-6 m:w-full">
                         <div className="flex w-full flex-col gap-2">
                             <span className="text-base">의료기기 인허가 · GMP</span>
@@ -154,6 +154,24 @@ export function PortfolioListBanner() {
                     veil="bg-white/40"
                     logo="/assets/portfolio/medsec/cheeu-logo.png"
                     logoW="70%"
+                />
+            </div>
+
+            {/* 개인 프로젝트 — 회사 제품과 나눠 보인다 */}
+            <div className="flex flex-col items-center pt-24 text-center m:pt-16">
+                <h2 className="break-keep text-[2.625rem] font-bold leading-[1.15] tracking-[-0.035em] text-[#191918] m:text-[2rem]">개인 프로젝트</h2>
+                <p className="mt-3 break-keep text-[1.125rem] text-[#5f5e5b] m:text-base">직접 기획하고 운영하는 서비스입니다.</p>
+            </div>
+            <div className="flex w-full gap-6 pt-10 m:flex-col m:pt-8">
+                <ProductCard
+                    href="/portfolio/qugo"
+                    tag="직무스트레스 평가 온라인 문진"
+                    title="QUGO"
+                    color="#2c3853"
+                    backdrop="/assets/portfolio/qugo/dash-home-1440.webp"
+                    veil="bg-white/40"
+                    logo="/assets/qugo-logo.png"
+                    logoW="40%"
                 />
             </div>
         </div>

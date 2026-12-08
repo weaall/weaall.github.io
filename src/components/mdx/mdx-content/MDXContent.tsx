@@ -38,7 +38,7 @@ export function MDXContent({ content, frontmatter, collapsed, postsData, slug }:
             <ReadingProgress />
             <tw.ContentWrap>
                 <PostTitle frontmatter={frontmatter} />
-                <div className="post-content flex flex-col gap-[4px]">{content}</div>
+                <div className="post-content flex flex-col gap-[2px] text-[16px] leading-[1.6] text-[#37352f]">{content}</div>
                 {postsData && slug && <PostNav postsData={postsData} slug={slug} />}
             </tw.ContentWrap>
         </tw.Container>

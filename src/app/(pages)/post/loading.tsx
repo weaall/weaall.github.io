@@ -32,7 +32,7 @@ export default function Loading() {
 
             {/* 본문 */}
             <div className="flex-1">
-                <div className="mx-auto w-full max-w-[920px] px-6 py-16 m:px-4">
+                <div className="mx-auto w-full max-w-[960px] px-10 pt-16 pb-24 m:px-4 m:pt-10">
                     {/* 헤더 */}
                     <Bar className="h-9 w-40" />
                     <Bar className="mt-3 h-4 w-72" />

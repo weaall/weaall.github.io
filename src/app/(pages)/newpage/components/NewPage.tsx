@@ -1318,14 +1318,14 @@ export default function NewPage({ collapsed, docId, categories = [] }: { collaps
                 transition: "padding-left 0.2s",
             }}
         >
-            <div data-editor-col className="max-w-[712px] min-w-[712px] w-[712px] mx-10 m:min-w-0 m:w-full m:max-w-full m:mx-0 m:px-5 m:overflow-x-hidden" style={{ position: "relative" }}>
+            <div data-editor-col className="max-w-[720px] min-w-[720px] w-[720px] mx-10 m:min-w-0 m:w-full m:max-w-full m:mx-0 m:px-5 m:overflow-x-hidden" style={{ position: "relative" }}>
                 <tw.BlockWrap>
-                    <div className="group/title mb-8">
+                    <div className="group/title mb-8 w-full">
                         {/* 커버 사진: 상단 배너, 아이콘이 하단에 겹쳐 표시 */}
                         {meta.imageUrl && (
-                            <div className="group/cover relative mb-8">
-                                {/* 포스트(PostTitle)의 커버 마크업과 동일하게 */}
-                                <div className="w-[700px] max-w-full h-[400px] overflow-hidden rounded-2xl bg-(--hover-bg)">
+                            <div className={`group/cover relative ${meta.icon ? "" : "mb-10"}`}>
+                                {/* 포스트(PostTitle)의 커버 마크업과 동일하게: 칼럼 폭 · 280px(모바일 180px) · 4px 라운드 */}
+                                <div className="h-[280px] w-full overflow-hidden rounded-[4px] bg-[#f9f9f8] m:h-[180px]">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={meta.imageUrl} alt="" className="h-full w-full object-cover" />
                                 </div>
@@ -1337,30 +1337,33 @@ export default function NewPage({ collapsed, docId, categories = [] }: { collaps
                                         제거
                                     </button>
                                 </div>
-                                {meta.icon && (
-                                    <button
-                                        className="absolute -bottom-5 left-2 flex items-center justify-center"
-                                        onClick={(e) => {
-                                            const r = e.currentTarget.getBoundingClientRect();
-                                            setIconPicker({ top: r.bottom + 6, left: r.left });
-                                        }}
-                                    >
-                                        <PageIcon icon={meta.icon} size={56} outline />
-                                    </button>
-                                )}
                             </div>
                         )}
-                        {/* 아이콘 단독: 커버 없을 때는 칩 위에 홀로 (포스트 헤더와 동일 레이아웃) */}
-                        {meta.icon && !meta.imageUrl && (
-                            <div className="mb-3">
+                        {/* 커버가 있으면 아이콘(78)을 커버에 39px 겹쳐 표시 (PostTitle과 동일) */}
+                        {meta.icon && meta.imageUrl && (
+                            <div className="relative z-[1] -mt-[39px] mb-2 ml-1">
                                 <button
-                                    className="flex h-[52px] w-[52px] items-center justify-center rounded-[8px] p-[4px] hover:bg-(--hover-bg)"
+                                    className="flex items-center justify-center"
                                     onClick={(e) => {
                                         const r = e.currentTarget.getBoundingClientRect();
                                         setIconPicker({ top: r.bottom + 6, left: r.left });
                                     }}
                                 >
-                                    <PageIcon icon={meta.icon} size={44} />
+                                    <PageIcon icon={meta.icon} size={78} outline />
+                                </button>
+                            </div>
+                        )}
+                        {/* 아이콘 단독: 커버 없을 때는 칩 위에 홀로 (포스트 헤더와 동일 레이아웃) */}
+                        {meta.icon && !meta.imageUrl && (
+                            <div className="mb-2">
+                                <button
+                                    className="-m-[4px] flex h-[86px] w-[86px] items-center justify-center rounded-[8px] p-[4px] hover:bg-(--hover-bg)"
+                                    onClick={(e) => {
+                                        const r = e.currentTarget.getBoundingClientRect();
+                                        setIconPicker({ top: r.bottom + 6, left: r.left });
+                                    }}
+                                >
+                                    <PageIcon icon={meta.icon} size={78} />
                                 </button>
                             </div>
                         )}

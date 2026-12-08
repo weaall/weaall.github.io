@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, CloudIcon, CodeIcon, LicenseIcon, LogicIcon, UserLayoutIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, FeatureRow, ScreenRow, SectionTitle, StepFlow, TaskCard } from "@/features/portfolio/components";
+import { ArchDiagram, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, ScreenRow, SectionTitle, StepFlow, TaskCard } from "@/features/portfolio/components";
 
 const C = "#1a8f7a";
 
@@ -186,40 +186,42 @@ export function MindsNaviSections() {
             </OverviewGrid>
 
             {/* 시스템 아키텍처 */}
-            <div ref={systemRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="시스템 아키텍처"
-                    title="Google Cloud VM 위에 PDF 렌더링을 분리했습니다"
-                    desc="웹 · API는 Compute Engine에서 PM2로 운영하고, 무거운 결과지 렌더링은 Cloud Run 전용 컨테이너로 떼어냈습니다."
-                    visual={<ArchDiagram color={C} groups={systemGroups} />}
-                    points={[
-                        { title: "PDF 생성 파이프라인 분리", items: ["렌더링 전용 컨테이너 분리", "브라우저 인스턴스 재사용", "API 서버 부하 감소 · 렌더러 독립 확장"] },
-                        { title: "GitHub Actions 배포 자동화", items: ["키 파일 없는 클라우드 인증", "스키마 동기화 · 재시작 자동화", "프론트 3종 · API 파이프라인 단일화"] },
-                        { title: "다국어 결과지", items: ["결과지 템플릿 한 · 영 분리", "PDF · 이미지 출력 · 결과지 API 언어 선택"] },
-                    ]}
-                />
+            <div ref={systemRef} className="pt-20">
+                <SectionTitle>시스템 아키텍처</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="Google Cloud VM 아키텍처">
+                        <ArchDiagram color={C} groups={systemGroups} />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="PDF 생성 파이프라인 분리" bullets={["렌더링 전용 컨테이너 분리", "브라우저 인스턴스 재사용", "API 서버 부하 감소", "렌더러 독립 확장"]} />
+                        <TaskCard index={2} color={C} title="GitHub Actions 배포 자동화" bullets={["키 파일 없는 클라우드 인증", "스키마 동기화 · 재시작 자동화", "프론트 3종 · API 파이프라인 단일화"]} />
+                        <TaskCard index={3} color={C} title="다국어 결과지" bullets={["결과지 템플릿 한 · 영 분리", "PDF · 이미지 출력 지원", "결과지 API 언어 선택"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 어플리케이션 아키텍처 */}
-            <div ref={appRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    reverse
-                    color={C}
-                    label="어플리케이션 아키텍처"
-                    title="역할별 모듈로 나눈 NestJS API"
-                    desc="본사 · 총판 · 대리점 · 병원 · 검사기관이 한 API를 쓰되, 가드와 모듈로 권한과 책임을 나눴습니다."
-                    visual={<ArchDiagram color={C} groups={appGroups} />}
-                    points={[
-                        { title: "3계층 B2B 권한 모델", items: ["총판 · 대리점 · 병원 계층 구조", "기능 × 역할 권한 매트릭스", "발주 · 계약 · 정산 분리", "App Router · FSD 구조 전환"] },
-                        { title: "규칙 기반 통합 판정", items: ["성별 · 채취 시점 · 연령별 참조범위", "심리 · 타액 등급 종합 판정", "동일 입력 동일 결과 보장"] },
-                        { title: "세션 · 알림 실시간 처리", items: ["중복 로그인 강제 종료", "로그인 이력 · 비밀번호 정책 관리", "알림톡 발송 · 문자 대체 발송"] },
-                    ]}
-                />
+            <div ref={appRef} className="pt-20">
+                <SectionTitle>어플리케이션 아키텍처</SectionTitle>
+                <div className="flex flex-col gap-6">
+                    <DiagramPanel title="NestJS 기반 모듈형 API 아키텍처">
+                        <ArchDiagram color={C} groups={appGroups} />
+                    </DiagramPanel>
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="3계층 B2B 권한 모델" bullets={["총판 · 대리점 · 병원 계층 구조", "기능 × 역할 권한 매트릭스", "발주 · 계약 · 정산 분리", "App Router · FSD 구조 전환"]} />
+                        <TaskCard
+                            index={2}
+                            color={C}
+                            title="규칙 기반 통합 판정"
+                            bullets={["성별 · 채취 시점 · 연령별 참조범위", "심리 · 타액 등급 종합 판정", "동일 입력 동일 결과 보장"]}
+                        />
+                        <TaskCard index={3} color={C} title="세션 · 알림 실시간 처리" bullets={["중복 로그인 강제 종료", "로그인 이력 · 비밀번호 정책 관리", "알림톡 발송 · 문자 대체 발송"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 서비스 플로우 */}
-            <div ref={flowRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={flowRef} className="pt-20">
                 <SectionTitle>서비스 플로우</SectionTitle>
                 <div className="flex gap-6 m:flex-col">
                     <div className="w-3/4 m:w-full">
@@ -227,7 +229,7 @@ export function MindsNaviSections() {
                             <StepFlow color={C} steps={flowSteps} />
                         </DiagramPanel>
                     </div>
-                    <div className="w-1/4 m:w-full bg-[#f6f5f4] rounded-xl p-8 flex flex-col gap-3">
+                    <div className="w-1/4 m:w-full bg-[#f6f5f4] rounded-2xl p-8 flex flex-col gap-3">
                         <h3 className="text-lg font-bold text-[#191918] leading-tight">B2B2C 운영</h3>
                         <ul className="text-[#191918] text-base list-disc pl-5 space-y-1 break-keep">
                             <li>기관별 설문 링크 · QR 발급</li>
@@ -240,24 +242,20 @@ export function MindsNaviSections() {
             </div>
 
             {/* 사용자 설문 앱 */}
-            <div ref={surveyRef} className="scroll-mt-20 pt-32 m:pt-20">
-                <FeatureRow
-                    color={C}
-                    label="사용자 설문 앱"
-                    title="본인인증부터 타액 채취 안내까지 한 흐름으로"
-                    desc="링크 하나로 들어와 인증 · 설문 · 키트 신청을 끝냅니다. 모바일 인앱 브라우저에서도 끊기지 않게 만들었습니다."
-                    visual={<img className="mx-auto w-full max-w-[280px] object-contain" src={shot("03")} alt="Minds. NAVI 설문 문항 응답 화면" />}
-                    points={[
-                        { title: "인증 경로 이원화", items: ["문자 인증 · 본인인증 선택", "진입 경로별 가드 분리"] },
-                        { title: "한 · 영 설문", items: ["문항 · 안내 다국어 지원", "영문 결과지 연동"] },
-                        { title: "인앱 브라우저 대응", items: ["카카오 · 사파리 이탈 안내", "중단 후 재진입 처리"] },
-                    ]}
-                    below={<ScreenRow shots={surveyShots} />}
-                />
+            <div ref={surveyRef} className="pt-20">
+                <SectionTitle>사용자 설문 앱</SectionTitle>
+                <div className="flex flex-col gap-10">
+                    <ScreenRow shots={surveyShots} />
+                    <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
+                        <TaskCard index={1} color={C} title="인증 경로 이원화" bullets={["문자 인증 · 본인인증 선택", "진입 경로별 가드 분리"]} />
+                        <TaskCard index={2} color={C} title="한 · 영 설문" bullets={["문항 · 안내 다국어 지원", "영문 결과지 연동"]} />
+                        <TaskCard index={3} color={C} title="인앱 브라우저 대응" bullets={["카카오 · 사파리 이탈 안내", "중단 후 재진입 처리"]} />
+                    </div>
+                </div>
             </div>
 
             {/* 관리자 대시보드 */}
-            <div ref={adminRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={adminRef} className="pt-20">
                 <SectionTitle>관리자 대시보드</SectionTitle>
                 <DiagramPanel title="본사 · 총판 · 대리점 · 병원 콘솔" desc="운영 현황 · 월별 정산 · QR 관리 · 결과지 조회 · 검체 데이터 업로드">
                     <img className="w-full object-contain" src="/assets/portfolio/minds-navi/dashboard.png" alt="Minds. NAVI 운영 대시보드" />
@@ -265,7 +263,7 @@ export function MindsNaviSections() {
             </div>
 
             {/* 의료기기 품목허가 */}
-            <div ref={licenseRef} className="scroll-mt-20 pt-32 m:pt-20">
+            <div ref={licenseRef} className="pt-20">
                 <SectionTitle>의료기기 품목허가</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid

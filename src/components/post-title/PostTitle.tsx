@@ -1,88 +1,74 @@
-import * as tw from "./PostTitle.styles";
 import { PostFrontmatter } from "@/types/PostData";
 import { PageIcon } from "@/app/(pages)/newpage/lib/pageIcon";
 import { FolderIcon, CalendarIcon } from "@/components/ui/icons/PostMetaIcons";
+import { NotionTag, cleanTags } from "@/components/mdx/notionTag";
 
+// 노션 속성 행: 회색 라벨(아이콘+이름) | 값
+function Row({ icon, name, children }: { icon: React.ReactNode; name: string; children: React.ReactNode }) {
+    return (
+        <div className="flex min-h-[34px] items-start gap-2 text-[14px]">
+            <div className="flex w-[140px] shrink-0 items-center gap-1.5 py-[7px] text-black/50 m:w-[100px]">
+                {icon}
+                {name}
+            </div>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-[7px] text-black/95">{children}</div>
+        </div>
+    );
+}
+
+// 노션 페이지 헤더: 커버 → 아이콘(78) → 제목(40px) → 속성 행(카테고리·작성일·태그) → 구분선
 export default function PostTitle({ frontmatter }: { frontmatter: PostFrontmatter }) {
     const hasCover = frontmatter.imageUrl && frontmatter.imageUrl !== "none";
     // 커버가 data URL(webp)이면 그대로, 아니면 기존처럼 상대경로
     const coverSrc = frontmatter.imageUrl?.startsWith("data:") ? frontmatter.imageUrl : `../../${frontmatter.imageUrl}`;
     const label = frontmatter.label && frontmatter.label !== "none" ? frontmatter.label : "";
     const date = frontmatter.date && frontmatter.date !== "none" ? frontmatter.date : "";
-
-    // 에디터의 카테고리/날짜 칩과 동일 디자인
-    const chipCls = "flex items-center gap-1 rounded-[6px] bg-(--hover-bg) px-2 py-1 text-xs font-medium text-(--text-muted)";
-    const MetaChips = () =>
-        label || date ? (
-            <div className="flex flex-wrap items-center gap-2">
-                {label && <span className={chipCls}><FolderIcon /> {label}</span>}
-                {date && <span className={chipCls}><CalendarIcon /> {date}</span>}
-            </div>
-        ) : null;
+    const tags = cleanTags(frontmatter.tags);
+    const subTitle = frontmatter.subTitle && frontmatter.subTitle !== "none" ? frontmatter.subTitle : "";
 
     return (
-        <>
-            <tw.Container>
-                {hasCover ? (
-                    <>
-                        <div className="relative mb-8">
-                            <tw.ImgWrap>
-                                <tw.Img alt={frontmatter.title} src={coverSrc}></tw.Img>
-                            </tw.ImgWrap>
-                            {frontmatter.icon && (
-                                // 흰 배경 박스 대신, 아이콘 둘레에 흰 테두리를 둘러 커버와 분리
-                                <div className="absolute -bottom-5 left-2 flex items-center justify-center">
-                                    <PageIcon icon={frontmatter.icon} size={56} outline />
-                                </div>
-                            )}
-                        </div>
-                        {(label || date) && (
-                            <div className="mb-1">
-                                <MetaChips />
-                            </div>
-                        )}
-                    </>
-                ) : (
-                    // 커버 없을 때도 동일 레이아웃: 아이콘(56) 단독 → 그 아래 카테고리·날짜 칩
-                    (frontmatter.icon || label || date) && (
-                        <>
-                            {frontmatter.icon && (
-                                <div className="mb-3">
-                                    <PageIcon icon={frontmatter.icon} size={56} />
-                                </div>
-                            )}
-                            {(label || date) && (
-                                <div className="mb-1">
-                                    <MetaChips />
-                                </div>
-                            )}
-                        </>
-                    )
-                )}
-                <tw.Title>{frontmatter.title}</tw.Title>
-                {/* 부제목 (에디터와 동일 디자인) */}
-                {frontmatter.subTitle && frontmatter.subTitle !== "none" && (
-                    <div className="px-[2px] text-[16px] text-(--text-muted)">{frontmatter.subTitle}</div>
-                )}
-                {/* 태그 (에디터와 동일 디자인, default-tag 센티넬은 숨김) */}
-                {(() => {
-                    const tags = (frontmatter.tags || []).filter((t) => t && t !== "default-tag");
-                    if (!tags.length) return null;
-                    return (
-                        <div className="mt-2 flex flex-wrap gap-1 px-[2px]">
+        <header className="mb-6 text-(--text)">
+            {hasCover && (
+                <div className="mb-0 h-[280px] w-full overflow-hidden rounded-[4px] bg-[#f9f9f8] m:h-[180px]">
+                    <img alt={frontmatter.title} src={coverSrc} className="h-full w-full object-cover" />
+                </div>
+            )}
+            {frontmatter.icon && (
+                <div className={hasCover ? "relative z-[1] -mt-[39px] mb-2 ml-1" : "mb-2"}>
+                    <PageIcon icon={frontmatter.icon} size={78} outline={!!hasCover} />
+                </div>
+            )}
+            <h1
+                className={`px-[2px] text-[40px] leading-[1.2] font-bold tracking-[-0.01em] text-black/95 m:text-[32px] ${
+                    !frontmatter.icon && hasCover ? "mt-10" : "mt-2"
+                }`}
+            >
+                {frontmatter.title}
+            </h1>
+            {subTitle && <p className="mt-2 px-[2px] text-[16px] leading-[1.6] text-black/60">{subTitle}</p>}
+
+            {(label || date || tags.length > 0) && (
+                <div className="mt-5 px-[2px]">
+                    {label && (
+                        <Row icon={<FolderIcon size={15} />} name="카테고리">
+                            <NotionTag name={label} />
+                        </Row>
+                    )}
+                    {date && (
+                        <Row icon={<CalendarIcon size={15} />} name="작성일">
+                            <span className="tabular-nums">{date}</span>
+                        </Row>
+                    )}
+                    {tags.length > 0 && (
+                        <Row icon={<span className="w-[15px] text-center font-medium">#</span>} name="태그">
                             {tags.map((t, i) => (
-                                <a
-                                    key={`${t}-${i}`}
-                                    href={`/search?q=${encodeURIComponent(t)}`}
-                                    className="rounded-[6px] bg-(--hover-bg) px-2 py-0.5 text-xs text-(--text-muted) transition-colors hover:bg-(--menu-hover-bg) hover:text-(--text)"
-                                >
-                                    #{t}
-                                </a>
+                                <NotionTag key={`${t}-${i}`} name={t} href={`/search?q=${encodeURIComponent(t)}`} />
                             ))}
-                        </div>
-                    );
-                })()}
-            </tw.Container>
-        </>
+                        </Row>
+                    )}
+                </div>
+            )}
+            <div className="mt-5 h-px w-full bg-[#ecebe9]" />
+        </header>
     );
 }

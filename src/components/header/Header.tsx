@@ -17,6 +17,8 @@ const PRODUCTS = [
     { t: "CHEEU. Forest N", d: "폐쇄망 설치형 VR 훈련 SaMD", href: "/portfolio/cheeu" },
 ];
 
+const PERSONAL = [{ t: "QUGO", d: "직무스트레스 평가 온라인 문진", href: "/portfolio/qugo" }];
+
 const FIELDS = [
     { t: "의료기기 사이버보안", href: "/portfolio/medsec" },
     { t: "전체 포트폴리오", href: "/portfolio" },
@@ -41,7 +43,7 @@ function MegaMenu() {
         <div className="absolute left-0 top-full w-full border-b border-[#e9e9e7] bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
             <div className="mx-auto grid max-w-[1080px] grid-cols-[2fr_1fr_1fr] gap-10 px-6 pb-10 pt-6">
                 <div>
-                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">제품</p>
+                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">회사 제품</p>
                     <div className="grid grid-cols-2 gap-1">
                         {PRODUCTS.map((p) => (
                             <a key={p.href} href={p.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/[0.04]">
@@ -52,7 +54,14 @@ function MegaMenu() {
                     </div>
                 </div>
                 <div>
-                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">전문 분야</p>
+                    <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">개인 프로젝트</p>
+                    {PERSONAL.map((p) => (
+                        <a key={p.href} href={p.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/[0.04]">
+                            <span className="text-[20px] font-semibold tracking-[-0.02em] text-black/95">{p.t}</span>
+                            <span className="text-[13px] text-gray-500">{p.d}</span>
+                        </a>
+                    ))}
+                    <p className="mt-6 px-3 pb-2 text-[13px] font-medium text-gray-400">전문 분야</p>
                     {FIELDS.map((f) => (
                         <a key={f.href} href={f.href} className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/90 hover:bg-black/[0.04]">
                             {f.t}
@@ -159,11 +168,18 @@ export default function Header() {
 
             {mobileOpen && (
                 <div className="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-[#e9e9e7] bg-white px-4 pb-6 m:block">
-                    <p className="px-3 pb-1 pt-3 text-[13px] font-medium text-gray-400">제품</p>
-                    {PRODUCTS.map((p) => (
-                        <a key={p.href} href={p.href} className="block rounded-lg px-3 py-2.5 text-[17px] font-semibold text-black/95 active:bg-black/[0.04]">
-                            {p.t}
-                        </a>
+                    {[
+                        { k: "회사 제품", list: PRODUCTS },
+                        { k: "개인 프로젝트", list: PERSONAL },
+                    ].map((g) => (
+                        <div key={g.k}>
+                            <p className="px-3 pb-1 pt-3 text-[13px] font-medium text-gray-400">{g.k}</p>
+                            {g.list.map((p) => (
+                                <a key={p.href} href={p.href} className="block rounded-lg px-3 py-2.5 text-[17px] font-semibold text-black/95 active:bg-black/[0.04]">
+                                    {p.t}
+                                </a>
+                            ))}
+                        </div>
                     ))}
                     <p className="px-3 pb-1 pt-4 text-[13px] font-medium text-gray-400">더 보기</p>
                     {[...FIELDS, ...RESOURCES, { t: "소개", href: "/me" }, { t: "GitHub", href: "https://github.com/weaall" }].map((r) => (

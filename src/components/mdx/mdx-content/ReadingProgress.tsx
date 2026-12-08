@@ -22,8 +22,8 @@ export default function ReadingProgress() {
     }, []);
 
     return (
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-[2000] h-[3px]">
-            <div className="h-full bg-[#3b82f6] transition-[width] duration-100 ease-out" style={{ width: `${pct}%` }} />
+        <div className="pointer-events-none fixed inset-x-0 top-0 z-[2000] h-[2px]">
+            <div className="h-full bg-[#0075de] transition-[width] duration-100 ease-out" style={{ width: `${pct}%` }} />
         </div>
     );
 }

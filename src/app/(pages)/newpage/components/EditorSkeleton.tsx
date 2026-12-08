@@ -6,7 +6,7 @@ const Bar = ({ className = "", style }: { className?: string; style?: React.CSSP
 export default function EditorSkeleton({ collapsed = false }: { collapsed?: boolean }) {
     return (
         <div className={`flex flex-1 justify-center py-16 ${collapsed ? "pl-[50px]" : "pl-[260px]"} m:pl-0!`} style={{ transition: "padding-left 0.2s" }}>
-            <div className="w-[712px] max-w-full px-6 m:px-4">
+            <div className="w-[720px] max-w-full px-6 m:px-4">
                 {/* 아이콘 + 카테고리 줄 */}
                 <div className="mb-3 flex items-center gap-2">
                     <Bar className="h-11 w-11 rounded-[8px]" />

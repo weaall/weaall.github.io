@@ -64,7 +64,7 @@ export default function DataTable({ data }: { data?: string }) {
                                 return (
                                     <Tag
                                         key={c}
-                                        className={`border border-[#d3d2ce] px-[10px] text-left align-top text-[14px] leading-[20px] ${
+                                        className={`border border-[#e9e9e7] px-[10px] text-left align-top text-[14px] leading-[20px] ${
                                             isHeaderCell ? "py-[8px]" : "py-[7px]"
                                         } ${cw ? "" : "break-words"}`}
                                         style={{

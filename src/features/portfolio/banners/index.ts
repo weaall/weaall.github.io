@@ -7,3 +7,4 @@ export { MindsNaviBanner } from "./MindsNaviBanner";
 export { MnaiBanner } from "./MnaiBanner";
 export { MedSecBanner } from "./MedSecBanner";
 export { ProveLiteBanner } from "./ProveLiteBanner";
+export { QugoBanner } from "./QugoBanner";

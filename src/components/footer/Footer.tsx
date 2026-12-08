@@ -6,7 +6,7 @@ import { InstagramLogo } from "../ui/icons/BrandLogos";
 /** 노션 푸터 구조 — 왼쪽 로고·소셜, 오른쪽 링크 열, 맨 아래 저작권 줄 */
 const COLUMNS = [
     {
-        title: "포트폴리오",
+        title: "회사 제품",
         links: [
             { label: "PROVE Lite", href: "/portfolio/provelite" },
             { label: "Minds. NAVI", href: "/portfolio/mindsnavi" },
@@ -16,20 +16,33 @@ const COLUMNS = [
         ],
     },
     {
+        title: "개인 프로젝트",
+        links: [{ label: "QUGO", href: "/portfolio/qugo" }],
+    },
+    {
         title: "기록",
         links: [
             { label: "글", href: "/post" },
-            { label: "개발 기록", href: "/dev" },
-            { label: "연습장", href: "/prac" },
         ],
     },
     {
         title: "소개",
         links: [
-            { label: "WeHub 소개", href: "/me" },
+            { label: "Me", href: "/me" },
             { label: "GitHub", href: "https://github.com/weaall" },
         ],
     },
+];
+
+const GITHUB_ICON = (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
+        <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+    </svg>
+);
+
+const SOCIALS = [
+    { label: "GitHub", handle: "@weaall", href: "https://github.com/weaall", icon: GITHUB_ICON },
+    { label: "Instagram", handle: "@wea_all", href: "https://www.instagram.com/wea_all/", icon: <InstagramLogo color="currentColor" width="20" height="20" /> },
 ];
 
 export default function Footer() {
@@ -44,18 +57,28 @@ export default function Footer() {
                         <img className="h-8 w-8" src="/assets/weaall-ui.png" alt="" />
                         <span className="text-[1.5rem] font-semibold tracking-[-0.03em] text-[#191918]">WeHub</span>
                     </a>
-                    <p className="mt-4 max-w-[16rem] break-keep text-[14px] leading-relaxed text-[#5f5e5b]">의료기기 SaMD의 설계 · 보안 · 인허가 기록</p>
-                    <div className="mt-5 flex gap-1">
-                        <a href="https://github.com/weaall" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-lg p-1.5 opacity-60 transition hover:bg-[#f1f1ef] hover:opacity-100">
-                            <img className="h-5 w-5" src="/assets/footer/github.png" alt="" />
-                        </a>
-                        <a href="https://www.instagram.com/wea_all/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="h-8 w-8 rounded-lg p-1.5 opacity-60 transition hover:bg-[#f1f1ef] hover:opacity-100">
-                            <InstagramLogo color="#000" />
-                        </a>
+                    <p className="mt-4 max-w-[19rem] break-keep text-[15px] leading-[1.6] text-black/60">
+                        디지털의료기기 소프트웨어를 설계부터 인허가까지 만들며 배운 것을 기록합니다.
+                    </p>
+                    {/* 소셜: 36px 버튼에 20px 아이콘 + 계정명 */}
+                    <div className="mt-6 flex flex-col gap-1">
+                        {SOCIALS.map((so) => (
+                            <a
+                                key={so.label}
+                                href={so.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group -ml-2 flex w-fit items-center gap-2.5 rounded-lg py-1.5 pl-2 pr-3 text-[14px] text-black/60 transition-colors hover:bg-[#f1f1ef] hover:text-black/90"
+                            >
+                                <span className="flex h-5 w-5 items-center justify-center">{so.icon}</span>
+                                <span className="font-medium">{so.label}</span>
+                                <span className="text-black/40">{so.handle}</span>
+                            </a>
+                        ))}
                     </div>
                 </div>
 
-                <nav className="grid grid-cols-3 gap-x-16 gap-y-8 m:grid-cols-2 m:gap-x-8">
+                <nav className="grid grid-cols-4 gap-x-14 gap-y-8 m:grid-cols-2 m:gap-x-8">
                     {COLUMNS.map((col) => (
                         <div key={col.title} className="flex flex-col gap-2.5">
                             <p className="mb-1 text-[14px] font-semibold text-[#191918]">{col.title}</p>
