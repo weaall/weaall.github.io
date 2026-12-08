@@ -70,7 +70,7 @@ export const CASES = [
         desc: "CSAP 네이버 클라우드 위 인프라·GitOps·관측성이 그대로 보안 요구사항의 근거가 되는 클라우드형 SaMD.",
         applied: "35개 중 32개 적용",
         score: 32,
-        status: "디지털의료기기 품목허가",
+        status: "디지털의료기기 GMP 적합판정",
         done: true,
         mark: "/assets/portfolio/medsec/mnai-mark.png",
         logo: "/assets/portfolio/medsec/mindsnavi-logo.png",

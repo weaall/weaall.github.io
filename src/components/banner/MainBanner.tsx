@@ -9,12 +9,12 @@ import { useEffect, useState } from "react";
 import { InfraDemo } from "@/components/home/InfraDemo";
 import { StackOrbit } from "@/components/home/StackOrbit";
 
-/** 맥 창 아래 제품 카드 — 색 있는 로고로 제품을 먼저 알아보게 하고, 맡은 인프라 · 앱 기술 한 줄씩 · 결과 한 줄만 둔다 */
+/** 맥 창 아래 제품 카드 — 노션 '추천 연결'처럼 회색 칸 가운데 흰 판에 제품 로고를 통째로 두고, 아래에 이름 · 인프라 · 앱 · 결과를 적는다 */
 const LIST = [
-    { href: "/portfolio/mnai", logo: "/assets/portfolio/mnai/logo-vertical.png", name: "Minds. NAVI AI", what: "AI 우울 판정 보조 · 클라우드형 SaMD", note: "Naver Cloud", cloud: "/assets/stack/naver.svg", app: "Next.js · NestJS · MySQL · Redis", stack: "NKS · Argo CD GitOps · WAF · Falco", done: "품목허가 제허 26-6호" },
+    { href: "/portfolio/mnai", logo: "/assets/portfolio/mnai/logo-vertical.png", name: "Minds. NAVI AI", what: "AI 우울 판정 보조 · 클라우드형 SaMD", note: "Naver Cloud", cloud: "/assets/stack/ncp.png", app: "Next.js · NestJS · MySQL · Redis", stack: "NKS · Argo CD GitOps · WAF · Falco", done: "DGMP 적합판정 NIDS-ACBAAA-123" },
     { href: "/portfolio/mindsnavi", logo: "/assets/portfolio/minds-navi/minds-navi-logo-horizontal.png", name: "Minds. NAVI", what: "정신건강 분석평가", note: "Google Cloud", cloud: "/assets/stack/googlecloud.svg", app: "React · Next.js · NestJS · Prisma · MySQL", stack: "Compute Engine · Cloud Run · GitHub Actions", done: "2등급 품목허가 제허 25-259호" },
-    { href: "/portfolio/cheeu", logo: "/assets/portfolio/medsec/cheeu-logo.png", name: "CHEEU. Forest N", what: "폐쇄망 설치형 VR 훈련", note: "폐쇄망", app: "React · NestJS · nginx", stack: "설치형 컨테이너 · 서명 검증 업데이트", done: "중대한 변경 허가" },
-    { href: "/portfolio/provelite", logo: "/assets/portfolio/prove-lite/prove_l_logo.png", name: "PROVE Lite", what: "자가 설문 심리지표 평가", note: "AWS", cloud: "/assets/mono/aws_mono.svg", app: "Next.js SSR · Puppeteer PDF", stack: "서버리스 · CloudFormation · GitLab CI/CD", done: "서버리스 이전 · 비용 절감" },
+    { href: "/portfolio/cheeu", logo: "/assets/portfolio/medsec/cheeu-logo.png", name: "CHEEU. Forest N", what: "폐쇄망 설치형 VR 훈련", note: "폐쇄망", app: "React · NestJS · nginx", stack: "설치형 컨테이너 · 서명 검증 업데이트", done: "혁신의료기기 제78호 · 품목허가 제허 26-6호" },
+    { href: "/portfolio/provelite", logo: "/assets/portfolio/prove-lite/prove_l_logo.png", name: "PROVE Lite", what: "자가 설문 심리지표 평가", note: "AWS", cloud: "/assets/stack/aws.svg", app: "Next.js SSR · Puppeteer PDF", stack: "서버리스 · CloudFormation · GitLab CI/CD", done: "서버리스 이전 · 비용 절감" },
     { href: "/portfolio/medsec", logo: "/assets/portfolio/medsec/mfds-logo.svg", name: "의료기기 사이버보안", what: "3개 제품 보안 설계 · 시험", note: "보안 시험", stack: "ModSecurity · Falco · Trivy · SBOM", done: "KS X IEC 62443-4-2 시험성적서" },
 ];
 
@@ -23,14 +23,16 @@ function ProjectList() {
         <ul id="portfolio" className="mt-24 grid w-full scroll-mt-24 grid-cols-6 gap-4 text-left m:mt-14 m:grid-cols-1 m:gap-3">
             {LIST.map((p, i) => (
                 <li key={p.href} className={i < 2 ? "col-span-3 m:col-span-1" : "col-span-2 m:col-span-1"}>
-                    <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e9e9e7] bg-white transition-shadow hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-                        <span className={`flex items-center justify-center bg-[#f9f9f8] px-8 ${i < 2 ? "h-40 m:h-32" : "h-32"}`}>
-                            <img className="max-h-12 max-w-[60%] object-contain transition-transform duration-300 group-hover:scale-105" src={p.logo} alt={p.name} />
+                    <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition-colors hover:border-black/20">
+                        <span className={`flex items-center justify-center bg-[#f6f5f4] ${i < 2 ? "h-[220px] m:h-[170px]" : "h-[190px]"}`}>
+                            <span className="flex h-[110px] w-[70%] items-center justify-center rounded-2xl bg-white px-8 transition-transform duration-300 group-hover:scale-[1.03]">
+                                <img className="max-h-12 max-w-full object-contain" src={p.logo} alt={p.name} />
+                            </span>
                         </span>
                         <span className="flex flex-1 flex-col p-5">
                             <span className="flex items-center justify-between gap-3">
                                 <b className="text-[17px] font-bold tracking-[-0.01em] text-black/90">{p.name}</b>
-                                <span className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#f1f1ef] px-2 py-0.5 text-[12px] text-black/55">
+                                <span className="flex shrink-0 items-center gap-1.5 rounded-[4px] bg-black/[0.07] px-2 py-0.5 text-[12px] font-medium text-black/55">
                                     {"cloud" in p && <img src={p.cloud} alt="" className="h-3.5 w-auto" />}
                                     {p.note}
                                 </span>

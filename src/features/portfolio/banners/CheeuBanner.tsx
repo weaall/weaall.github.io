@@ -46,9 +46,6 @@ export function CheeuBanner() {
                             시험성적서 보기
                         </a>
                     </tw.BtnWrap>
-                    <p className="max-w-full text-[11px] font-normal tracking-tight text-gray-400 m:text-center break-keep">
-                        폐쇄망 설치형 SaMD · KS X IEC 62443-4-2 · 2026.04 의료기기 변경 허가
-                    </p>
                 </tw.StartWrap>
 
                 <tw.EndWrap>

@@ -173,7 +173,7 @@ const MNAI: Demo = {
     logo: "/assets/portfolio/mnai/logo-vertical.png",
     info: [
         ["cloud", "NCP · NKS"],
-        ["permit", "제허 26-6호"],
+        ["dgmp", "NIDS-ACBAAA-123"],
     ],
 };
 

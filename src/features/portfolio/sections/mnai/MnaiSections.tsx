@@ -142,10 +142,10 @@ export function MnaiSections() {
                 <OverviewCard
                     icon={LicenseIcon}
                     color={C}
-                    title="품목허가 · DGMP"
-                    description="디지털의료기기 품목허가 및 별표 3·4 DGMP 문서"
+                    title="DGMP 적합판정"
+                    description="디지털의료기기 GMP 적합판정 및 별표 3·4 DGMP 문서"
                     onClick={() => scrollTo(licenseRef)}
-                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_license.png" alt="품목허가 · DGMP 문서" />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_license.png" alt="DGMP 적합판정 · 문서" />}
                 />
             </OverviewGrid>
 
@@ -298,14 +298,14 @@ export function MnaiSections() {
                 </div>
             </div>
 
-            {/* 품목허가 · DGMP */}
+            {/* DGMP 적합판정 */}
             <div ref={licenseRef} className="pt-20">
-                <SectionTitle>품목허가 · DGMP</SectionTitle>
+                <SectionTitle>DGMP 적합판정</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <FactGrid
                         color={C}
                         facts={[
-                            { value: "D 제허 26-6호", label: "디지털의료기기 품목허가번호" },
+                            { value: "NIDS-ACBAAA-123", label: "디지털의료기기 GMP 적합판정 · 2026.09" },
                             { value: "D 제10017호", label: "디지털의료기기 제조업허가번호" },
                             { value: "별표 3 · 4", label: "DGMP 문서 작성" },
                             { value: "DGMP", label: "디지털의료기기 제조 및 품질관리 기준" },
