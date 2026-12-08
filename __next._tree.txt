@@ -32,4 +32,4 @@
 :HL["/assets/stack/nextdotjs.svg","image"]
 :HL["/assets/stack/chartdotjs.svg","image"]
 :HL["/assets/stack/gnuprivacyguard.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"(main)","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"S0f3GbUv0eqLEiTwcSaue"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"(main)","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"3KZrZePaScNT9F-2lkbvK"}
