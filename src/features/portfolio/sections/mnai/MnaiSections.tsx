@@ -137,14 +137,7 @@ export function MnaiSections() {
                     title="사이버보안"
                     description="KS X IEC 62443-4-2 35개 항목 기반 사이버보안 시험성적서"
                     onClick={() => scrollTo(securityRef)}
-                    preview={
-                        <div className="flex h-full flex-col items-center justify-center gap-2 py-3 text-center">
-                            <span className="rounded-full border px-3 py-1 text-[13px] font-semibold" style={{ color: C, borderColor: C }}>
-                                사이버보안 시험성적서
-                            </span>
-                            <span className="text-[11px] text-gray-400">35개 항목 중 32개 적용</span>
-                        </div>
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_security.png" alt="사이버보안 시험성적서 적용 현황" />}
                 />
                 <OverviewCard
                     icon={LicenseIcon}
@@ -152,14 +145,7 @@ export function MnaiSections() {
                     title="품목허가 · DGMP"
                     description="디지털의료기기 품목허가 및 별표 3·4 DGMP 문서"
                     onClick={() => scrollTo(licenseRef)}
-                    preview={
-                        <div className="flex h-full flex-col items-center justify-center gap-2 py-3 text-center">
-                            <span className="rounded-full border px-3 py-1 text-[13px] font-semibold" style={{ color: C, borderColor: C }}>
-                                디지털의료기기 품목허가
-                            </span>
-                            <span className="text-[11px] text-gray-400">D 제허 26-6호 · D 제10017호</span>
-                        </div>
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/mnai/mnai_license.png" alt="품목허가 · DGMP 문서" />}
                 />
             </OverviewGrid>
 

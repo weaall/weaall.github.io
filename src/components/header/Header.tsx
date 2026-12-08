@@ -17,7 +17,7 @@ const PRODUCTS = [
     { t: "CHEEU. Forest N", d: "폐쇄망 설치형 VR 훈련 SaMD", href: "/portfolio/cheeu" },
 ];
 
-const PERSONAL = [{ t: "QUGO", d: "직무스트레스 평가 온라인 문진", href: "/portfolio/qugo" }];
+const PERSONAL = [{ t: "QUGO", d: "기업 마음건강 문진 플랫폼", href: "/portfolio/qugo" }];
 
 const FIELDS = [
     { t: "의료기기 사이버보안", href: "/portfolio/medsec" },

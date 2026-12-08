@@ -300,7 +300,7 @@ export function InfraDemo({ demo = MNAI }: { demo?: Demo }) {
 
     return (
         <div
-            className="overflow-hidden rounded-xl border border-[#e3e2e0] bg-white text-left shadow-[0_30px_80px_-20px_rgba(15,15,15,0.25)]"
+            className="overflow-hidden rounded-xl border border-[#e3e2e0] bg-white text-left shadow-[0_6px_20px_-10px_rgba(15,15,15,0.1)]"
         >
             {/* 맥 창 상단 — 왼쪽 위 신호등 점 + 장면 탭 */}
             <div className="relative flex h-11 items-center border-b border-[#ecebe9] bg-[#f7f6f4] px-4 m:h-9 m:px-3">

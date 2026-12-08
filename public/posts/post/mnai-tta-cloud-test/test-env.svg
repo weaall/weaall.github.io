@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a8f7a"/></marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f4f9f7"/>
+
+  <!-- 시험 측 -->
+  <text x="60" y="78" font-size="15" font-weight="700" fill="#5f5e5b">시험 측</text>
+  <g font-size="17" fill="#191918">
+    <rect x="60" y="98" width="270" height="62" rx="10" fill="#fff" stroke="#d6e4df"/>
+    <text x="84" y="136" font-weight="600">시험 PC · Windows</text>
+    <rect x="60" y="174" width="270" height="62" rx="10" fill="#fff" stroke="#d6e4df"/>
+    <text x="84" y="212" font-weight="600">시험 PC · macOS</text>
+    <rect x="60" y="250" width="270" height="62" rx="10" fill="#fff" stroke="#d6e4df"/>
+    <text x="84" y="288" font-weight="600">스마트폰</text>
+  </g>
+  <rect x="60" y="346" width="270" height="250" rx="12" fill="#fff4ec" stroke="#f5c7a9"/>
+  <text x="84" y="382" font-size="17" font-weight="700" fill="#d9480f">공격 도구 · Kali VM</text>
+  <g font-size="15" fill="#191918">
+    <text x="84" y="420">Nikto — 웹 서버 스캔</text>
+    <text x="84" y="452">sqlmap — SQL 인젝션</text>
+    <text x="84" y="484">hping3 — 비정상 패킷</text>
+    <text x="84" y="516">slowhttptest — 계층 7 DoS</text>
+    <text x="84" y="548">Wireshark — 암호화 확인</text>
+  </g>
+
+  <!-- 화살표 -->
+  <path d="M340 205 H448" stroke="#1a8f7a" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="352" y="192" font-size="13" fill="#1a8f7a" font-weight="600">HTTPS 443</text>
+  <path d="M340 470 C400 470 400 260 448 236" stroke="#d9480f" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#ar2)"/>
+  <text x="352" y="430" font-size="13" fill="#d9480f" font-weight="600">외부 공격 시뮬레이션</text>
+
+  <!-- 클라우드 -->
+  <rect x="460" y="60" width="690" height="555" rx="16" fill="#fff" stroke="#1a8f7a" stroke-width="2"/>
+  <text x="488" y="98" font-size="17" font-weight="700" fill="#1a8f7a">네이버 클라우드 · 운영 클러스터</text>
+  <text x="1122" y="98" font-size="13" fill="#5f5e5b" text-anchor="end">워커 노드 2대</text>
+
+  <rect x="488" y="122" width="634" height="54" rx="10" fill="#e8f4f1"/>
+  <text x="512" y="156" font-size="16" font-weight="700" fill="#191918">Ingress + WAF</text>
+  <text x="1098" y="156" font-size="13" fill="#5f5e5b" text-anchor="end">열린 포트 443 · 80</text>
+
+  <text x="488" y="214" font-size="14" font-weight="700" fill="#5f5e5b">시험 대상 서비스 파드 (각 2개)</text>
+  <g font-size="15" font-weight="600" fill="#191918" text-anchor="middle">
+    <rect x="488" y="228" width="116" height="56" rx="10" fill="#fff" stroke="#1a8f7a"/><text x="546" y="262">설문</text>
+    <rect x="617" y="228" width="116" height="56" rx="10" fill="#fff" stroke="#1a8f7a"/><text x="675" y="262">대시보드</text>
+    <rect x="746" y="228" width="116" height="56" rx="10" fill="#fff" stroke="#1a8f7a"/><text x="804" y="262">API</text>
+    <rect x="875" y="228" width="116" height="56" rx="10" fill="#fff" stroke="#1a8f7a"/><text x="933" y="262">리포트</text>
+    <rect x="1004" y="228" width="118" height="56" rx="10" fill="#fff" stroke="#1a8f7a"/><text x="1063" y="262">AI</text>
+  </g>
+
+  <text x="488" y="326" font-size="14" font-weight="700" fill="#5f5e5b">운영 · 보안 파드 (증빙으로 사용)</text>
+  <g font-size="15" fill="#191918" text-anchor="middle">
+    <rect x="488" y="340" width="148" height="50" rx="10" fill="#f6f5f4"/><text x="562" y="371">ArgoCD</text>
+    <rect x="650" y="340" width="148" height="50" rx="10" fill="#f6f5f4"/><text x="724" y="371">인증서 관리</text>
+    <rect x="812" y="340" width="148" height="50" rx="10" fill="#f6f5f4"/><text x="886" y="371">Falco</text>
+    <rect x="974" y="340" width="148" height="50" rx="10" fill="#f6f5f4"/><text x="1048" y="371">모니터링 · 로그</text>
+  </g>
+
+  <text x="488" y="432" font-size="14" font-weight="700" fill="#5f5e5b">데이터</text>
+  <g font-size="15" font-weight="600" fill="#191918" text-anchor="middle">
+    <rect x="488" y="446" width="200" height="72" rx="10" fill="#fff" stroke="#d6e4df"/><text x="588" y="478">DB</text><text x="588" y="502" font-size="13" font-weight="400" fill="#5f5e5b">Master · Standby</text>
+    <rect x="705" y="446" width="200" height="72" rx="10" fill="#fff" stroke="#d6e4df"/><text x="805" y="478">Redis</text><text x="805" y="502" font-size="13" font-weight="400" fill="#5f5e5b">캐시</text>
+    <rect x="922" y="446" width="200" height="72" rx="10" fill="#fff" stroke="#d6e4df"/><text x="1022" y="478">KMS</text><text x="1022" y="502" font-size="13" font-weight="400" fill="#5f5e5b">암호키 분리 보관</text>
+  </g>
+  <text x="488" y="572" font-size="13" fill="#5f5e5b">상세 구성 · 주소는 생략한 개념도</text>
+</svg>

@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from "react";
 import { InfraDemo } from "@/components/home/InfraDemo";
+import { StackOrbit } from "@/components/home/StackOrbit";
 
 /** 맥 창 아래 제품 카드 — 색 있는 로고로 제품을 먼저 알아보게 하고, 맡은 인프라 · 앱 기술 한 줄씩 · 결과 한 줄만 둔다 */
 const LIST = [
@@ -22,7 +23,7 @@ function ProjectList() {
         <ul id="portfolio" className="mt-24 grid w-full scroll-mt-24 grid-cols-6 gap-4 text-left m:mt-14 m:grid-cols-1 m:gap-3">
             {LIST.map((p, i) => (
                 <li key={p.href} className={i < 2 ? "col-span-3 m:col-span-1" : "col-span-2 m:col-span-1"}>
-                    <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e9e9e7] bg-white transition-shadow hover:shadow-[0_4px_18px_rgba(0,0,0,0.07)]">
+                    <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e9e9e7] bg-white transition-shadow hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
                         <span className={`flex items-center justify-center bg-[#f9f9f8] px-8 ${i < 2 ? "h-40 m:h-32" : "h-32"}`}>
                             <img className="max-h-12 max-w-[60%] object-contain transition-transform duration-300 group-hover:scale-105" src={p.logo} alt={p.name} />
                         </span>
@@ -125,6 +126,7 @@ export default function MainBanner() {
             <div className="mt-16 w-full m:mt-10">
                 <InfraDemo />
             </div>
+            <StackOrbit />
             <ProjectList />
         </section>
     );

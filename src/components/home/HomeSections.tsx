@@ -92,17 +92,16 @@ export default function HomeSections() {
                 <h2 className="break-keep text-[3.375rem] font-bold leading-[3.5rem] tracking-[-0.117rem] text-black/95 m:text-[2rem] m:leading-[2.4rem] m:tracking-[-0.06rem]">
                     개인 프로젝트
                 </h2>
-                <a href="/portfolio/qugo" className="group mt-10 grid grid-cols-2 overflow-hidden rounded-xl border border-[#e9e9e7] transition-shadow hover:shadow-[0_4px_18px_rgba(0,0,0,0.07)] m:mt-6 m:grid-cols-1">
+                <a href="/portfolio/qugo" className="group mt-10 grid grid-cols-2 overflow-hidden rounded-xl border border-[#e9e9e7] transition-shadow hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)] m:mt-6 m:grid-cols-1">
                     <div className="flex flex-col p-10 m:p-6">
                         <p className="flex items-center justify-between gap-3 text-[14px] font-medium text-[#5f5e5b]">
                             QUGO · 2026.08 – 현재
-                            <span className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#f1f1ef] px-2 py-0.5 text-[12px] font-normal text-black/55">
-                                <img src={S + "googlecloud.svg"} alt="" className="h-3.5 w-auto" />
-                                Google Cloud
+                            <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-normal text-black/50">
+                                <img src={S + "googlecloud.svg"} alt="" className="h-4 w-auto" />
+                                Google Cloud 운영
                             </span>
                         </p>
-                        <h3 className="mt-3 break-keep text-[2.25rem] font-bold leading-[1.15] tracking-[-0.035em] text-black/95 m:text-[1.75rem]">직무스트레스 평가 온라인 문진</h3>
-                        <p className="mt-3 break-keep text-[17px] text-black/55 m:text-[15px]">문진 응답부터 결과지 · 기업 리포트 · 관리자 대시보드까지</p>
+                        <h3 className="mt-3 break-keep text-[2.25rem] font-bold leading-[1.15] tracking-[-0.035em] text-black/95 m:text-[1.75rem]">기업 마음건강 문진 플랫폼</h3>
                         <dl className="mt-8 flex flex-col gap-3 border-t border-[#ecebe9] pt-6">
                             {QUGO_DID.map((d) => (
                                 <div key={d.k} className="grid grid-cols-[5.5rem_1fr] gap-3 text-[14px]">
@@ -114,14 +113,17 @@ export default function HomeSections() {
                                 </div>
                             ))}
                         </dl>
-                        <span className="mt-8 flex h-11 w-fit items-center gap-1.5 rounded-lg bg-[#0075de] px-5 text-[15px] font-medium text-white transition-colors group-hover:bg-[#005bab]">
-                            자세히 보기 <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                        </span>
+                        {/* 이미지를 왼쪽에 두어, 글 칸의 오른쪽 위(GCP) · 오른쪽 아래(버튼)가 카드 모서리에 붙는다 */}
+                        <div className="mt-auto flex justify-end pt-10">
+                            <span className="flex h-11 items-center gap-1.5 rounded-lg bg-[#0075de] px-5 text-[15px] font-medium text-white transition-colors group-hover:bg-[#005bab]">
+                                자세히 보기 <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                            </span>
+                        </div>
                     </div>
-                    <div className="flex flex-col items-center justify-center gap-10 bg-[#f9f9f8] p-16 m:p-10">
+                    <div className="order-first flex flex-col items-center justify-center gap-10 bg-[#f9f9f8] p-16 m:order-none m:p-10">
                         <img src="/assets/qugo-logo.png" alt="QUGO" className="w-full max-w-[16rem] object-contain transition-transform duration-300 group-hover:scale-105 m:max-w-[11rem]" />
                         <div className="flex flex-col items-center gap-3">
-                            <p className="text-[12px] text-black/45">2026 모두의창업 선정 · 한국핀테크지원센터 멘토링</p>
+                            <p className="text-[12px] text-black/45">2026 모두의창업 참여 · 한국핀테크지원센터 멘토링</p>
                             <div className="flex items-center gap-6">
                                 <img src="/assets/portfolio/qugo/modu-startup.png" alt="모두의창업" className="h-7 w-auto object-contain" />
                                 <img src="/assets/portfolio/qugo/fintech-center-korea.png" alt="한국핀테크지원센터" className="h-7 w-auto object-contain" />
@@ -132,7 +134,7 @@ export default function HomeSections() {
             </section>
 
             {/* 2) 기술 스택 — 평면 카드, 기술 칩이 줄마다 흐른다 */}
-            <section className="pt-32 pb-40 m:pt-20 m:pb-24">
+            <section id="stack" className="scroll-mt-24 pt-32 pb-40 m:pt-20 m:pb-24">
                 <h2 className="break-keep text-[3.375rem] font-bold leading-[3.5rem] tracking-[-0.117rem] text-black/95 m:text-[2rem] m:leading-[2.4rem] m:tracking-[-0.06rem]">
                     기술 스택
                 </h2>

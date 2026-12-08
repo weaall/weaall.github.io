@@ -2,82 +2,12 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, CloudIcon, CodeIcon, LicenseIcon, LogicIcon, UserLayoutIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, ScreenRow, SectionTitle, StepFlow, TaskCard } from "@/features/portfolio/components";
+import { DiagramPanel, FactGrid, OverviewCard, OverviewGrid, ScreenRow, SectionTitle, TaskCard } from "@/features/portfolio/components";
+import { MindsNaviAppArch, MindsNaviFlow, MindsNaviSystemArch } from "./MindsNaviArch";
 
 const C = "#1a8f7a";
 
 /* ---------------- 다이어그램 데이터 ---------------- */
-
-const systemGroups = [
-    {
-        title: "CI/CD",
-        nodes: [{ label: "GitHub Actions", sub: "빌드 · 배포 자동화", tone: "dark" as const }],
-    },
-    {
-        title: "Compute Engine · PM2",
-        boxed: true,
-        grow: 1.6,
-        nodes: [
-            { label: "설문 웹 · 병원/B2B 웹", sub: "React · Next.js", tone: "soft" as const },
-            { label: "API 서버", sub: "NestJS · Socket.IO · 큐", tone: "brand" as const },
-        ],
-    },
-    {
-        title: "데이터",
-        nodes: [
-            { label: "MySQL", sub: "Prisma" },
-            { label: "Redis", sub: "캐시 · 세션 · 큐" },
-        ],
-    },
-    {
-        title: "분리 · 외부 연동",
-        boxed: true,
-        nodes: [
-            { label: "Cloud Run", sub: "PDF 렌더러", tone: "soft" as const },
-            { label: "알림톡 · SMS" },
-            { label: "본인인증" },
-            { label: "검사기관 LIS" },
-        ],
-    },
-];
-
-const appGroups = [
-    {
-        title: "클라이언트",
-        nodes: [
-            { label: "설문 SPA", sub: "React · Vite" },
-            { label: "병원 · B2B 콘솔", sub: "Next.js" },
-        ],
-    },
-    {
-        title: "NestJS API",
-        boxed: true,
-        grow: 1.7,
-        nodes: [
-            { label: "Guards", sub: "JWT · 역할 · 외부 IP", tone: "soft" as const },
-            { label: "역할별 모듈", sub: "본사 · 총판 · 대리점 · 병원 · 검사기관", tone: "brand" as const },
-            { label: "판정 로직", sub: "심리 · 호르몬 · 종합", tone: "soft" as const },
-        ],
-    },
-    {
-        title: "저장 · 비동기",
-        nodes: [
-            { label: "Prisma → MySQL" },
-            { label: "큐 · 소켓", sub: "PDF · 알림" },
-        ],
-    },
-];
-
-const flowSteps = [
-    { label: "설문 발급", sub: "QR · 알림톡" },
-    { label: "본인인증" },
-    { label: "심리 설문" },
-    { label: "키트 신청" },
-    { label: "타액 분석", sub: "검사기관" },
-    { label: "판정", sub: "종합 등급" },
-    { label: "결과지", sub: "KO / EN" },
-    { label: "알림톡 발송" },
-];
 
 /** 설문 화면 주소. 그림을 다시 만들 때마다 v 를 올려 캐시를 끊는다. */
 const shot = (n: string) => `/assets/portfolio/minds-navi/survey/${n}.png?v=2`;
@@ -114,17 +44,7 @@ export function MindsNaviSections() {
                     title="시스템 아키텍처"
                     description="Google Cloud 기반, PDF 렌더링을 분리한 시스템"
                     onClick={() => scrollTo(systemRef)}
-                    preview={
-                        <ArchDiagram
-                            compact
-                            color={C}
-                            groups={[
-                                { nodes: [{ label: "GitHub Actions", tone: "dark" }] },
-                                { boxed: true, grow: 1.4, nodes: [{ label: "웹 · API", tone: "brand" }, { label: "Cloud Run PDF", tone: "soft" }] },
-                                { nodes: [{ label: "MySQL" }, { label: "Redis" }] },
-                            ]}
-                        />
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_sys.png" alt="시스템 아키텍처" />}
                 />
                 <OverviewCard
                     icon={CodeIcon}
@@ -132,17 +52,7 @@ export function MindsNaviSections() {
                     title="어플리케이션 아키텍처"
                     description="NestJS 기반의 역할별 모듈형 API 서버"
                     onClick={() => scrollTo(appRef)}
-                    preview={
-                        <ArchDiagram
-                            compact
-                            color={C}
-                            groups={[
-                                { nodes: [{ label: "SPA" }, { label: "콘솔" }] },
-                                { boxed: true, grow: 1.6, nodes: [{ label: "Guards", tone: "soft" }, { label: "역할별 모듈", tone: "brand" }, { label: "판정 로직", tone: "soft" }] },
-                                { nodes: [{ label: "Prisma" }, { label: "큐 · 소켓" }] },
-                            ]}
-                        />
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_app.png" alt="어플리케이션 아키텍처" />}
                 />
                 <OverviewCard
                     icon={LogicIcon}
@@ -150,7 +60,7 @@ export function MindsNaviSections() {
                     title="서비스 플로우"
                     description="B2B2C 기반 설문 · 타액 검사 서비스"
                     onClick={() => scrollTo(flowRef)}
-                    preview={<StepFlow compact color={C} steps={[{ label: "설문" }, { label: "키트" }, { label: "분석" }, { label: "판정" }, { label: "결과지" }]} />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_flow.png" alt="서비스 플로우" />}
                 />
                 <OverviewCard
                     icon={UserLayoutIcon}
@@ -158,7 +68,7 @@ export function MindsNaviSections() {
                     title="사용자 설문 앱"
                     description="크로스 플랫폼 기반 설문 · 키트 신청 서비스"
                     onClick={() => scrollTo(surveyRef)}
-                    preview={<StepFlow compact color={C} steps={[{ label: "인증" }, { label: "약관" }, { label: "설문" }, { label: "확인" }, { label: "키트" }]} />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_survey.png" alt="설문 앱 화면" />}
                 />
                 <OverviewCard
                     icon={AdminLayoutIcon}
@@ -166,7 +76,7 @@ export function MindsNaviSections() {
                     title="관리자 대시보드"
                     description="3계층 권한 기반 운영 및 정산 대시보드"
                     onClick={() => scrollTo(adminRef)}
-                    preview={<img className="w-full rounded-md object-cover object-top-left" src="/assets/portfolio/minds-navi/dashboard.png" alt="Minds. NAVI 관리자 대시보드" />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_admin.png" alt="관리자 대시보드" />}
                 />
                 <OverviewCard
                     icon={LicenseIcon}
@@ -174,14 +84,7 @@ export function MindsNaviSections() {
                     title="의료기기 품목허가"
                     description="식약처 2등급 디지털의료기기 품목허가 (제허 25-259호)"
                     onClick={() => scrollTo(licenseRef)}
-                    preview={
-                        <div className="flex h-full flex-col items-center justify-center gap-2 py-3 text-center">
-                            <span className="rounded-full border px-3 py-1 text-[13px] font-semibold" style={{ color: C, borderColor: C }}>
-                                2등급 디지털의료기기
-                            </span>
-                            <span className="text-[11px] text-gray-400">제허 25-259호 · 2025-04-17</span>
-                        </div>
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/minds-navi/mnv_license.png" alt="의료기기 품목허가" />}
                 />
             </OverviewGrid>
 
@@ -189,8 +92,8 @@ export function MindsNaviSections() {
             <div ref={systemRef} className="pt-20">
                 <SectionTitle>시스템 아키텍처</SectionTitle>
                 <div className="flex flex-col gap-6">
-                    <DiagramPanel title="Google Cloud VM 아키텍처">
-                        <ArchDiagram color={C} groups={systemGroups} />
+                    <DiagramPanel title="Google Cloud 기반, PDF 렌더링을 분리한 아키텍처">
+                        <MindsNaviSystemArch />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="PDF 생성 파이프라인 분리" bullets={["렌더링 전용 컨테이너 분리", "브라우저 인스턴스 재사용", "API 서버 부하 감소", "렌더러 독립 확장"]} />
@@ -205,7 +108,7 @@ export function MindsNaviSections() {
                 <SectionTitle>어플리케이션 아키텍처</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <DiagramPanel title="NestJS 기반 모듈형 API 아키텍처">
-                        <ArchDiagram color={C} groups={appGroups} />
+                        <MindsNaviAppArch />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="3계층 B2B 권한 모델" bullets={["총판 · 대리점 · 병원 계층 구조", "기능 × 역할 권한 매트릭스", "발주 · 계약 · 정산 분리", "App Router · FSD 구조 전환"]} />
@@ -223,22 +126,9 @@ export function MindsNaviSections() {
             {/* 서비스 플로우 */}
             <div ref={flowRef} className="pt-20">
                 <SectionTitle>서비스 플로우</SectionTitle>
-                <div className="flex gap-6 m:flex-col">
-                    <div className="w-3/4 m:w-full">
-                        <DiagramPanel title="설문 제공 및 판정 · 결과지 발송 자동화">
-                            <StepFlow color={C} steps={flowSteps} />
-                        </DiagramPanel>
-                    </div>
-                    <div className="w-1/4 m:w-full bg-[#f6f5f4] rounded-2xl p-8 flex flex-col gap-3">
-                        <h3 className="text-lg font-bold text-[#191918] leading-tight">B2B2C 운영</h3>
-                        <ul className="text-[#191918] text-base list-disc pl-5 space-y-1 break-keep">
-                            <li>기관별 설문 링크 · QR 발급</li>
-                            <li>링크 기반 수검자 참여</li>
-                            <li>검사 결과 수신 시 자동 판정</li>
-                            <li>결과지 알림톡 발송</li>
-                        </ul>
-                    </div>
-                </div>
+                <DiagramPanel title="설문 제공 및 판정 · 결과지 발송 자동화" desc="기관별 링크 · QR 발급 → 수검자 참여 → 검사 결과 수신 시 자동 판정 → 결과지 알림톡 발송">
+                    <MindsNaviFlow />
+                </DiagramPanel>
             </div>
 
             {/* 사용자 설문 앱 */}

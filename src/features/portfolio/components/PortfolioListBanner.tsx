@@ -165,7 +165,7 @@ export function PortfolioListBanner() {
             <div className="flex w-full gap-6 pt-10 m:flex-col m:pt-8">
                 <ProductCard
                     href="/portfolio/qugo"
-                    tag="직무스트레스 평가 온라인 문진"
+                    tag="기업 마음건강 문진 플랫폼"
                     title="QUGO"
                     color="#2c3853"
                     backdrop="/assets/portfolio/qugo/dash-home-1440.webp"

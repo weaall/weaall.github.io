@@ -16,7 +16,7 @@ export function FeatureRow({
     reverse = false,
     below,
 }: {
-    label: string;
+    label?: string;
     title: ReactNode;
     desc?: ReactNode;
     /** 한 일 묶음 — 묶음 제목과 짧은 항목들 */
@@ -31,10 +31,12 @@ export function FeatureRow({
         <div className="flex flex-col gap-8">
             <div className={`grid grid-cols-[5fr_7fr] items-start gap-14 m:grid-cols-1 m:gap-8 ${reverse ? "[&>*:first-child]:order-2 m:[&>*:first-child]:order-none" : ""}`}>
                 <div className="flex flex-col">
-                    <p className="text-[14px] font-semibold" style={{ color }}>
-                        {label}
-                    </p>
-                    <h2 className="mt-2 break-keep text-[2.25rem] font-bold leading-[1.15] tracking-[-0.04em] text-black/95 m:text-[1.75rem]">{title}</h2>
+                    {label && (
+                        <p className="mb-2 text-[14px] font-semibold" style={{ color }}>
+                            {label}
+                        </p>
+                    )}
+                    <h2 className="break-keep text-[2.25rem] font-bold leading-[1.15] tracking-[-0.04em] text-black/95 m:text-[1.75rem]">{title}</h2>
                     {desc && <p className="mt-4 break-keep text-[17px] leading-[1.55] text-black/70">{desc}</p>}
                     {points.length > 0 && <div className="mt-6 flex flex-col divide-y divide-[#ecebe9] border-t border-[#ecebe9]">
                         {points.map((p) => (

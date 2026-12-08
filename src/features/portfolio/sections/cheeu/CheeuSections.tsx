@@ -2,30 +2,12 @@
 
 import { useRef } from "react";
 import { AdminLayoutIcon, DatabaseIcon, PackageIcon, PipelineIcon, ShieldIcon } from "@/components/ui/icons/PortfolioIcons";
-import { ArchDiagram, CheckList, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, StepFlow, TaskCard } from "@/features/portfolio/components";
+import { ArchDiagram, CheckList, DiagramPanel, FactGrid, OverviewCard, OverviewGrid, SectionTitle, TaskCard } from "@/features/portfolio/components";
+import { CheeuBuildArch, CheeuDataArch, CheeuSystemArch, CheeuUpdateArch } from "./CheeuArch";
 
 const C = "#2f7d46";
 
 /* ---------------- 다이어그램 데이터 ---------------- */
-
-
-const buildSteps = [
-    { label: "소스 스냅샷" },
-    { label: "이미지 빌드" },
-    { label: "기준 해시" },
-    { label: "설치 파일 패키징" },
-    { label: "코드 서명" },
-    { label: "검증 · 해시 출력" },
-];
-
-const updateSteps = [
-    { label: "서명 검증" },
-    { label: "버전 확인", sub: "다운그레이드 차단" },
-    { label: "백업" },
-    { label: "파일 교체" },
-    { label: "해시 재검증" },
-    { label: "불일치 → 자동 롤백" },
-];
 
 
 const securityItems = [
@@ -60,16 +42,7 @@ export function CheeuSections() {
                     title="시스템 아키텍처"
                     description="폐쇄망 노트북 기반의 설치형 컨테이너 시스템"
                     onClick={() => scrollTo(systemRef)}
-                    preview={
-                        <ArchDiagram
-                            compact
-                            color={C}
-                            groups={[
-                                { nodes: [{ label: "VR 헤드셋", tone: "dark" }] },
-                                { boxed: true, grow: 1.8, nodes: [{ label: "nginx + React", tone: "soft" }, { label: "NestJS API", tone: "brand" }, { label: "DB · 캐시" }] },
-                            ]}
-                        />
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_sys.png" alt="시스템 아키텍처" />}
                 />
                 <OverviewCard
                     icon={PipelineIcon}
@@ -77,7 +50,7 @@ export function CheeuSections() {
                     title="빌드 · 패키징"
                     description="단일 명령 기반 설치 파일 빌드 · 서명 자동화"
                     onClick={() => scrollTo(buildRef)}
-                    preview={<StepFlow compact color={C} steps={[{ label: "이미지" }, { label: "해시" }, { label: "패키징" }, { label: "서명" }, { label: "검증" }]} />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_build.png" alt="빌드 · 패키징" />}
                 />
                 <OverviewCard
                     icon={ShieldIcon}
@@ -85,7 +58,7 @@ export function CheeuSections() {
                     title="오프라인 업데이트"
                     description="서명 · 버전 · 해시 검증 기반 오프라인 업데이트"
                     onClick={() => scrollTo(updateRef)}
-                    preview={<StepFlow compact color={C} steps={[{ label: "서명" }, { label: "버전" }, { label: "백업" }, { label: "교체" }, { label: "재검증" }]} />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_update.png" alt="오프라인 업데이트" />}
                 />
                 <OverviewCard
                     icon={DatabaseIcon}
@@ -93,17 +66,7 @@ export function CheeuSections() {
                     title="데이터 보호 · 백업"
                     description="봉투 암호화 및 검증된 백업 기반 로컬 데이터 보호"
                     onClick={() => scrollTo(dataRef)}
-                    preview={
-                        <ArchDiagram
-                            compact
-                            color={C}
-                            groups={[
-                                { nodes: [{ label: "마스터 키", tone: "dark" }] },
-                                { nodes: [{ label: "데이터 키", tone: "brand" }] },
-                                { nodes: [{ label: "레코드 · 음성", tone: "soft" }, { label: "백업 7세대" }] },
-                            ]}
-                        />
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_data.png" alt="데이터 보호 · 백업" />}
                 />
                 <OverviewCard
                     icon={ShieldIcon}
@@ -111,18 +74,7 @@ export function CheeuSections() {
                     title="사이버보안 시험성적서"
                     description="KS X IEC 62443-4-2 35개 항목 기반 사이버보안 시험성적서"
                     onClick={() => scrollTo(securityRef)}
-                    preview={
-                        <div className="flex flex-wrap gap-1.5">
-                            {["IA 8", "UC 7", "SI 11", "DC 3", "TRE 1", "RA 5"].map((x) => (
-                                <span key={x} className="rounded-md px-2 py-1 text-[10px] font-semibold" style={{ background: `color-mix(in srgb, ${C} 12%, #fff)`, color: C }}>
-                                    {x}
-                                </span>
-                            ))}
-                            <span className="rounded-md px-2 py-1 text-[10px] font-semibold text-white" style={{ background: C }}>
-                                27 / 35 적용
-                            </span>
-                        </div>
-                    }
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_security.png" alt="사이버보안 시험성적서" />}
                 />
                 <OverviewCard
                     icon={AdminLayoutIcon}
@@ -130,7 +82,7 @@ export function CheeuSections() {
                     title="관리자 웹 · AI 노트"
                     description="웹 기반 환자 · 기기 · 훈련 관리 및 음성 전사"
                     onClick={() => scrollTo(adminRef)}
-                    preview={<img className="w-full rounded-md object-cover object-top" src="/assets/portfolio/cheeu/login.png" alt="CHEEU. Forest N 관리자 웹" />}
+                    preview={<img className="w-full object-contain" src="/assets/portfolio/cheeu/cheeu_admin.png" alt="관리자 웹 · AI 노트" />}
                 />
             </OverviewGrid>
 
@@ -138,8 +90,8 @@ export function CheeuSections() {
             <div ref={systemRef} className="pt-20">
                 <SectionTitle>시스템 아키텍처</SectionTitle>
                 <div className="flex flex-col gap-6">
-                    <DiagramPanel title="폐쇄망 설치형 컨테이너 아키텍처" desc="변경허가 제출용 구성요소 모듈표">
-                        <img className="w-full object-contain" src="/assets/portfolio/cheeu/architecture.png" alt="CHEEU. Forest N 소프트웨어 시스템 구성" />
+                    <DiagramPanel title="폐쇄망 설치형 컨테이너 아키텍처">
+                        <CheeuSystemArch />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="폐쇄망 런타임 구성" bullets={["설치 파일 내 이미지만 사용", "DB · 캐시 외부 비노출", "기기별 비밀값 생성 · 잠금", "비밀값 누락 시 기동 차단"]} />
@@ -154,7 +106,7 @@ export function CheeuSections() {
                 <SectionTitle>빌드 · 패키징</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <DiagramPanel title="설치 파일 빌드 · 서명 · 검증 자동화">
-                        <StepFlow color={C} steps={buildSteps} />
+                        <CheeuBuildArch />
                     </DiagramPanel>
                     <FactGrid
                         color={C}
@@ -178,7 +130,7 @@ export function CheeuSections() {
                 <SectionTitle>오프라인 업데이트</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <DiagramPanel title="서명 · 버전 · 해시 3단계 검증 및 자동 롤백">
-                        <StepFlow color={C} steps={updateSteps} />
+                        <CheeuUpdateArch />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="설치 · 갱신 경로 분리" bullets={["신규 설치 · 갱신 파일 분리", "다음 실행 시 검증 후 적용"]} />
@@ -193,15 +145,7 @@ export function CheeuSections() {
                 <SectionTitle>데이터 보호 · 백업</SectionTitle>
                 <div className="flex flex-col gap-6">
                     <DiagramPanel title="봉투 암호화 · 검증된 백업">
-                        <ArchDiagram
-                            color={C}
-                            groups={[
-                                { title: "키 계층", nodes: [{ label: "마스터 키", sub: "설치 시 생성", tone: "dark" }, { label: "데이터 키", sub: "DB 보관", tone: "brand" }] },
-                                { title: "보호 대상", nodes: [{ label: "환자 개인정보", tone: "soft" }, { label: "음성 · 전사문", tone: "soft" }] },
-                                { title: "백업", nodes: [{ label: "7세대 보관" }, { label: "복원 검증" }] },
-                                { title: "복구", nodes: [{ label: "손상 진단" }, { label: "동의 후 복구" }] },
-                            ]}
-                        />
+                        <CheeuDataArch />
                     </DiagramPanel>
                     <div className="grid grid-cols-3 gap-6 m:grid-cols-1">
                         <TaskCard index={1} color={C} title="봉투 암호화" bullets={["상위 키 기반 데이터 키 보호", "환자 정보 저장 시 자동 암호화", "VR 기기 전송 시 마스킹"]} />

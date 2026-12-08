@@ -81,7 +81,7 @@ const PERSONAL: Project[] = [
         name: "QUGO",
         logo: "/assets/qugo-logo.png",
         period: "2026.08 – 현재",
-        what: "온라인 문진 플랫폼 · 직무스트레스 평가 응답 · 결과지 · 기업 리포트",
+        what: "기업 마음건강 문진 플랫폼 · 응답 · 결과지 · 기업 리포트 · 상담 연계",
         did: [
             "NestJS · Prisma · PostgreSQL API, JWT 인증, Redis 캐시",
             "Next.js 문진 응답 · 개인 결과지 · 기업 리포트 · 관리자 대시보드",
