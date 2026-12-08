@@ -101,8 +101,7 @@ function RotatingPill() {
 export default function MainBanner() {
     return (
         <section className="flex w-full flex-col items-center text-center">
-            <p className="text-[15px] font-medium text-[#5f5e5b] m:text-[13px]">풀스택 개발자 · weaall</p>
-            <h1 className="mt-4 flex flex-col items-center whitespace-nowrap text-[5.5rem] font-semibold leading-[1.12] tracking-[-0.048em] text-[#191918] m:mt-3 m:text-[2.05rem]">
+            <h1 className="flex flex-col items-center whitespace-nowrap text-[5.5rem] font-semibold leading-[1.12] tracking-[-0.048em] text-[#191918] m:text-[2.05rem]">
                 <span className="sr-only">디지털의료기기의 설계 · 인프라 · 보안 · 시험부터 인허가까지</span>
                 <span aria-hidden>디지털의료기기의</span>
                 <span aria-hidden className="flex items-center gap-[0.16em]">

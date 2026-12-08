@@ -329,7 +329,7 @@ export default function Page() {
                         <img className="h-6 w-6" src="/assets/main-banner/happy1.svg" alt="" />
                     </span>
                 </span>
-                <p className="mt-6 text-[15px] font-medium text-black/55">위동현 · weaall</p>
+                <p className="mt-6 text-[15px] font-medium text-black/55">위동현</p>
                 <h1 className="mt-3 break-keep text-[4rem] font-bold leading-[1.1] tracking-[-0.045em] text-black/95 m:text-[2.25rem]">
                     인프라와 보안까지 맡는
                     <br />
