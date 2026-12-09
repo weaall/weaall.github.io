@@ -1,5 +1,7 @@
 User-Agent: *
 Allow: /
+Disallow: /newpage
+Disallow: /api/
 
 Host: https://weaall.github.io
 Sitemap: https://weaall.github.io/sitemap.xml

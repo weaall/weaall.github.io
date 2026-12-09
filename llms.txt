@@ -1,0 +1,62 @@
+# WeHub
+
+> 안녕하세요, 위동현이에요. 클라우드부터 인터넷 없는 폐쇄망까지 직접 구성하고, 의료기기 사이버보안을 시험성적서로 증명해 온 이야기를 모아 두었어요.
+
+운영자: weaall (https://github.com/weaall). 모든 글은 한국어다.
+
+## 포트폴리오
+
+- [포트폴리오 목록](https://weaall.github.io/portfolio)
+- [CHEEU. Forest N](https://weaall.github.io/portfolio/cheeu): 인터넷이 없는 병원 노트북에서도 안전하게 돌아가는 VR 마음 훈련 의료기기예요. 설치부터 오프라인 업데이트, 암호화 백업까지 직접 만들어 품목허가를 받았어요.
+- [의료기기 사이버보안 및 인프라](https://weaall.github.io/portfolio/medsec): Minds. NAVI AI · CHEEU · 바라봄 CE의 보안을 설계하고 시험한 기록이에요. 보안 요구사항을 인프라 구조로 풀고, 시험성적서와 DGMP 문서까지 직접 작성했어요.
+- [Minds. NAVI](https://weaall.github.io/portfolio/mindsnavi): 정신건강 분석평가 B2B2C 서비스예요. Google Cloud에서 운영하며 PDF 렌더러를 Cloud Run으로 나눴고, 2등급 품목허가를 받았어요.
+- [Minds. NAVI AI](https://weaall.github.io/portfolio/mnai): AI가 우울 판정을 돕는 클라우드형 의료기기예요. 네이버 클라우드 쿠버네티스 위에 GitOps · WAF · 런타임 탐지를 얹어 보안 요구사항을 구조로 풀었어요.
+- [PROVE Lite](https://weaall.github.io/portfolio/provelite): 자가 설문으로 우울과 스트레스 상태를 살펴보는 프로그램이에요. AWS 서버리스로 옮겨 운영 비용을 줄였어요.
+- [QUGO](https://weaall.github.io/portfolio/qugo): 구성원의 마음건강을 살피는 기업용 문진 플랫폼이에요. 20여 종 척도의 모바일 응답과 결과지, 기업 대시보드, 필드 암호화 · WAF까지 설계한 개인 프로젝트예요.
+- [소개 · 경력](https://weaall.github.io/me)
+
+## 기술 글
+
+- [인터넷 없는 병원 PC에서 업데이트를 믿는 법](https://weaall.github.io/post/cheeu-offline-update): 폐쇄망 설치형 의료기기의 서명 · 버전 · 해시 3단 검증과 자동 롤백
+- [SSE 재연결 폭주와 토큰 만료 후 영구 단절 고치기](https://weaall.github.io/post/cheeu-sse-reconnect): 렌더와 연결 수명을 분리한 React SSE 구독 훅
+- [클라우드 SaMD 사이버보안 시험, 무엇을 어떻게 받았나](https://weaall.github.io/post/mnai-tta-cloud-test): 설치형이 아닌 클라우드 의료기기가 TTA 공인 시험을 받으며 달라진 것들
+- [마인즈내비 AI 사이버보안 시험성적서](https://weaall.github.io/post/mnai-security-test): none
+- [SaMD 인프라와 사이버보안](https://weaall.github.io/post/post-6fef3d-1): SaMD/DTx부터 Digital GMP·의료기기 인허가까지
+- [람다(Lambda)를 이용한 AWS GP3 RDS 버퍼 자동화 (IOPS, Throughput)](https://weaall.github.io/post/gp3-iops-setting): io2 Block Express보다 GP3의 비용을 줄일 수 있을까?
+- [바라봄 CE 사이버보안 시험성적서](https://weaall.github.io/post/varabom-ce-security): none
+- [치유포레스트 사이버보안 시험성적서](https://weaall.github.io/post/chiyu-forest-security): none
+- [이미지 캐싱 그게 뭔데?](https://weaall.github.io/post/image-caching): 이미지 캐싱의 원리와 구현
+- [TypeScript에서의 Class와 Interface](https://weaall.github.io/post/classandinterface): TypeScript에서의 Class와 Interface 차이, 활용
+- [검색기능의 다양화 III - 검색어 찾기 (fuse.js)](https://weaall.github.io/post/search-function3): fuse.js 의 활용
+- [검색기능의 다양화 II - 최근 검색어 (js-cookie)](https://weaall.github.io/post/search-function2): js-cookie를 통한 cookie활용
+- [검색기능의 다양화 I - 실시간 검색어 순위 (Redis)](https://weaall.github.io/post/search-function1): Redis zincrby와 zrevrange의 활용
+- [TypeScript에서의 Generic](https://weaall.github.io/post/generic): TypeScript에서의 Generic과 다른언어의 차이, 활용
+- [AWS RDB에 대한 깊은 고찰](https://weaall.github.io/post/aws-rdb): Redis
+- [TossPayments의 대한 깊은 고찰](https://weaall.github.io/post/tossPayments): 결제는 몇번의 검증이 들어가야 좋을까?
+- [App Router에서 MDX [slug]를 통해 정적페이지 만들기](https://weaall.github.io/post/nextjs-mdx): mdx로 정적페이지 생성 , generateStaticParams error 해결
+- [Redis 저장 방식과 효율](https://weaall.github.io/post/redis-foam): Redis
+- [디자인 패턴](https://weaall.github.io/post/design-pattern): 디자인 패턴의 종류와 역할
+- [SEO에 관한 얕은 고찰](https://weaall.github.io/post/seo): SEO는 무엇이고 또 왜 중요할까?
+
+## Optional
+
+- [MySQL) SELECT](https://weaall.github.io/prac/mysql-select): SELECT 활용
+- [MySQL) 연산자](https://weaall.github.io/prac/mysql-operater): 다양한 연산자 확인
+- [Java) String 문자열 비교](https://weaall.github.io/prac/java-string-comparision): String 문자열 비교 활용
+- [Java) Steam 활용하기](https://weaall.github.io/prac/java-steam): Steam으로 중복요소, 특정요소 제거
+- [00. DataTable](https://weaall.github.io/dev/00.dataTable): 00. DataTable
+- [01. AuthAPI](https://weaall.github.io/dev/01.authAPI): 01. AuthAPI
+- [02. UserAPI](https://weaall.github.io/dev/02.userAPI): 02. UserAPI
+- [03. HotelAPI](https://weaall.github.io/dev/03.hotelAPI): 03. HotelAPI
+- [04. RoomAPI](https://weaall.github.io/dev/04.roomAPI): 04. RoomAPI
+- [05. SearchAPI](https://weaall.github.io/dev/05.searchAPI.mdx): 05. SearchAPI
+- [06. BookingAPI](https://weaall.github.io/dev/06.bookingAPI): 06. BookingAPI
+- [07. MsgAPI](https://weaall.github.io/dev/07.msgAPI): 07. MsgAPI
+- [시작하기](https://weaall.github.io/dev/intro): 시작하기
+- [MindsAI](https://weaall.github.io/dev/mindsAI): MindsAI
+- [Rebel P1](https://weaall.github.io/dev/rebelp1): Rebel P1
+- [Rebel P2](https://weaall.github.io/dev/rebelp2): Rebel P2
+- [Rebel P4](https://weaall.github.io/dev/rebelp4): Rebel P4
+- [Java) Array 활용](https://weaall.github.io/prac/java-array): Array
+- [Java) Math 활용](https://weaall.github.io/prac/java-math): Math
+- [Java) Stack, Queue, Heap 활용하기](https://weaall.github.io/prac/java-stack-queue): Stack, Queue, Heap
