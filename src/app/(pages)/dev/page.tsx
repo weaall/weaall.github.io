@@ -5,7 +5,7 @@ import { getBaseMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = getBaseMetadata({
     title: "개발 노트",
-    description: "API·아키텍처·구현 과정을 정리한 개발 문서.",
+    description: "API와 아키텍처를 만들며 구현 과정을 남겨 둔 개발 노트예요.",
     path: "/dev",
 });
 

@@ -1,13 +1,9 @@
 import { ProveLiteBanner } from "@/features/portfolio/banners";
 import { ProveLiteSections } from "@/features/portfolio/sections/provelite/ProveLiteSections";
 import { Metadata } from "next";
-import { getBaseMetadata } from "@/utils/seo";
+import { getBaseMetadata, portfolioPages } from "@/utils/seo";
 
-export const metadata: Metadata = getBaseMetadata({
-  title: "PROVE Lite",
-  description: "자가 설문 평가로 우울증상과 스트레스 상태를 알아보는 정신건강 분석평가 프로그램, PROVE Lite.",
-  path: "/portfolio/provelite",
-})
+export const metadata: Metadata = getBaseMetadata(portfolioPages.provelite)
 
 export default function ProveLitePage() {
   return (

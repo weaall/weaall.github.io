@@ -27,9 +27,9 @@ const R = 145;
 const ICON = 30;
 
 /** 가운데 얼굴 — 안경 쓴 개발자를 선 몇 개로 그린다 */
-function Face() {
+export function Face({ className = "h-[78%] w-[78%]" }: { className?: string }) {
     return (
-        <svg viewBox="0 0 100 100" className="h-[78%] w-[78%]" fill="none" stroke="#191918" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 100 100" className={className} fill="none" stroke="#191918" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M22 44c2-17 15-27 30-27 14 0 25 9 27 24" />
             <path d="M30 30c6 4 15 5 22 1 6 5 15 6 22 2" />
             <circle cx="38" cy="54" r="9" />

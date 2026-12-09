@@ -5,7 +5,7 @@ import { getBaseMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = getBaseMetadata({
     title: "게시물",
-    description: "개발하며 정리한 기록과 생각을 담은 게시물 모음.",
+    description: "인프라 · 보안 · 백엔드 · 프론트엔드 작업에서 부딪힌 문제와 풀어 간 과정을 차근차근 적어 둔 기술 글이에요.",
     path: "/post",
 });
 

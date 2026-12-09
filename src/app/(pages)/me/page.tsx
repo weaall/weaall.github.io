@@ -4,6 +4,7 @@
  * 내용은 포트폴리오 상세 · 아키텍처 그림 · QUGO 저장소 확인 내용 · 블로그 글에 있는 사실만 쓴다(QUGO 는 '진단' 대신 평가 · 응답 · 분석으로 쓴다).
  */
 import { Logo } from "@/components/logo/Logo";
+import { Face } from "@/components/home/StackOrbit";
 
 const H2 = "break-keep text-[2.625rem] font-bold leading-[3rem] tracking-[-0.09375rem] text-black/95 m:text-[2rem] m:leading-tight";
 
@@ -318,15 +319,15 @@ export default function Page() {
         <div className="mx-auto max-w-[1080px] px-6 pt-36 m:px-4 m:pt-28">
             {/* 히어로 */}
             <section className="flex flex-col items-center text-center">
-                {/* 사진은 작게 · 흑백 그대로 · 픽셀 캐릭터를 곁들여 딱딱하지 않게 */}
+                {/* 사진은 작게 · 밝은 컬러 · 홈 화면 가운데 안경 얼굴을 곁들여 딱딱하지 않게 */}
                 <span className="relative">
                     <img
                         className="h-24 w-24 rounded-full object-cover shadow-[0_0_0_4px_#fff,0_0_0_5px_#ecebe9] m:h-20 m:w-20"
                         src="/assets/me-avatar.jpg"
                         alt="위동현"
                     />
-                    <span className="absolute -bottom-1 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f5f4] shadow-[0_0_0_3px_#fff]">
-                        <img className="h-6 w-6" src="/assets/main-banner/happy1.svg" alt="" />
+                    <span className="absolute -bottom-1 -right-2 flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#191918] bg-white shadow-[0_0_0_3px_#fff]">
+                        <Face className="h-7 w-7" />
                     </span>
                 </span>
                 <p className="mt-6 text-[15px] font-medium text-black/55">위동현</p>

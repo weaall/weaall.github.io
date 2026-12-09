@@ -1,13 +1,9 @@
 import { MindsNaviBanner } from "@/features/portfolio/banners";
 import { Metadata } from "next";
-import { getBaseMetadata } from "@/utils/seo";
+import { getBaseMetadata, portfolioPages } from "@/utils/seo";
 import { MindsNaviSections } from "@/features/portfolio/sections/mindsnavi/MindsNaviSections";
 
-export const metadata: Metadata = getBaseMetadata({
-  title: "Minds. NAVI",
-  description: "심리평가와 타액 호르몬 분석으로 스트레스 지수를 파악하는 우울증 진단 보조 의료기기, Minds. NAVI.",
-  path: "/portfolio/mindsnavi",
-});
+export const metadata: Metadata = getBaseMetadata(portfolioPages.mindsnavi);
 
 export default function MindsnaviPage() {
   return (

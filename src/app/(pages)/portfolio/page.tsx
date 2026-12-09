@@ -5,7 +5,8 @@ import { getBaseMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = getBaseMetadata({
     title: "포트폴리오",
-    description: "WeHub가 만든 프로젝트 포트폴리오.",
+    description: "Minds. NAVI AI부터 QUGO까지, 프로젝트마다 맡았던 인프라 · 백엔드 · 보안 작업과 그 결과를 정리해 두었어요.",
+    image: "/assets/og/portfolio.png",
     path: "/portfolio",
 });
 

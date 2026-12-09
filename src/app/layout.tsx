@@ -3,7 +3,7 @@ import { Inter, Noto_Sans_KR } from "next/font/google"
 import "./globals.css"
 
 import { Layout } from "@/components/layout/Layout"
-import { getBaseMetadata, siteConfig } from "@/utils/seo"
+import { getBaseMetadata, siteConfig, siteJsonLd } from "@/utils/seo"
 
 const inter = Inter({
     subsets: ["latin"],
@@ -19,7 +19,7 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-    ...getBaseMetadata({ title: siteConfig.title, path: "/" }),
+    ...getBaseMetadata({ title: siteConfig.headline, path: "/" }),
     // 하위 페이지가 짧은 제목만 넘기면 "제목 | WeHub" 형태로 자동 완성된다.
     title: { default: siteConfig.title, template: `%s | ${siteConfig.title}` },
 }
@@ -32,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <meta name="google-site-verification" content="EB5qLPhkvA7mD6Yz6VpiZaMErWP4KIB7Aj_rR-xqdsA" />
                 <link rel="icon" href="/favicon.ico" />
                 <link rel="stylesheet" href="/styles/atom-one-dark.css" />
+                <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd() }} />
             </head>
             <body className={`${inter.variable} ${notoSansKr.variable}`}>
                 <Layout>{children}</Layout>

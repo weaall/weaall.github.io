@@ -1,13 +1,9 @@
 import { Metadata } from "next";
-import { getBaseMetadata } from "@/utils/seo";
+import { getBaseMetadata, portfolioPages } from "@/utils/seo";
 import { QugoBanner } from "@/features/portfolio/banners";
 import { QugoSections } from "@/features/portfolio/sections/qugo/QugoSections";
 
-export const metadata: Metadata = getBaseMetadata({
-    title: "QUGO",
-    description: "기업 마음건강 문진 플랫폼 QUGO. 직무스트레스 · 번아웃 · 감정노동 등 20여 종 척도, 모바일 문진 응답 · 결과지, 기업 대시보드 · 종합 리포트, 필드 암호화 · 가명 처리 · WAF 를 갖춘 개인 프로젝트.",
-    path: "/portfolio/qugo",
-});
+export const metadata: Metadata = getBaseMetadata(portfolioPages.qugo);
 
 export default function QugoPage() {
     return (
