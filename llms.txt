@@ -17,6 +17,7 @@
 
 ## 기술 글
 
+- [CI 초록불은 배포가 아니다](https://weaall.github.io/post/mnai-gitops-signing): 클라우드형 의료기기에서 GPG 서명 검증과 다이제스트 고정으로 업데이트 진본성 증명하기
 - [인터넷 없는 병원 PC에서 업데이트를 믿는 법](https://weaall.github.io/post/cheeu-offline-update): 폐쇄망 설치형 의료기기의 서명 · 버전 · 해시 3단 검증과 자동 롤백
 - [SSE 재연결 폭주와 토큰 만료 후 영구 단절 고치기](https://weaall.github.io/post/cheeu-sse-reconnect): 렌더와 연결 수명을 분리한 React SSE 구독 훅
 - [클라우드 SaMD 사이버보안 시험, 무엇을 어떻게 받았나](https://weaall.github.io/post/mnai-tta-cloud-test): 설치형이 아닌 클라우드 의료기기가 TTA 공인 시험을 받으며 달라진 것들
