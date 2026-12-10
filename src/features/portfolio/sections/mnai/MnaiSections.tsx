@@ -231,6 +231,13 @@ export function MnaiSections() {
                             bullets={["파드의 이미지 ID로 실제 무엇이 도는지 확인", "CI 초록불이 배포는 아니다 — 서명·검증까지 통과해야 반영", "재시작해도 고정된 다이제스트 그대로 진본 유지"]}
                         />
                     </div>
+                    <LinkCard
+                        color={C}
+                        href="/post/mnai-gitops-signing"
+                        tag="사례"
+                        title="CI 초록불은 배포가 아니다"
+                        desc="서명은 승인한 사람을, 다이제스트는 내용을 · 미서명 커밋 거부 · 파드 이미지 ID로 배포 확인"
+                    />
                 </div>
             </div>
 
