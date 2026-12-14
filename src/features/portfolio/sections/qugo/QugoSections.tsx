@@ -8,7 +8,7 @@ import { QUGO_DEMO } from "./qugoDemo";
  * QUGO 상세 — qugo_be_api · qugo_fe_web 저장소(CLAUDE.md · docs · 배포 설정 · 코드)에서 확인한 사실만 쓴다.
  * 대외 표현 규칙: '진단' 대신 평가 · 응답 · 분석, 가격 · 표본 수 · 고객사 이름은 쓰지 않는다.
  * 상담 연계는 심리상담센터로만 쓴다. 화면은 예시 데이터 캡처다.
- * 제품 소개가 아니라 포트폴리오라, 개요 한 판 뒤 기술 → 직무스트레스 분석 AI → 보안 → 화면을 짧은 문장으로만 보인다.
+ * 제품 소개가 아니라 포트폴리오라, 기술 → 직무스트레스 분석 AI → 보안 → 화면을 짧은 문장으로만 보인다.
  * 모든 섹션은 라벨 없이 한 줄 제목(FeatureRow 와 같은 글꼴)으로만 연다. 인프라는 홈 히어로의 움직이는 구성도를 쓴다.
  */
 
@@ -16,15 +16,6 @@ const C = "#2c3853";
 /** 배너의 '심리상담센터 연계' 강조색 */
 const A = "#ec4e25";
 const Q = "/assets/portfolio/qugo/";
-
-/** 회사소개서의 '큐고는 무엇을 돌리나요?' 흐름 */
-const flow = [
-    { who: "직원", label: "휴대폰 응답", sub: "앱 설치 없이 7~10분" },
-    { who: "QUGO", label: "자동 채점", sub: "KOSHA 구간표 대조" },
-    { who: "직원", label: "개인 결과지", sub: "응답 직후 열람" },
-    { who: "인사팀", label: "기업 리포트", sub: "부서 · 차수 비교" },
-    { who: "다음 회차", label: "반기 재평가", sub: "같은 기준으로 비교" },
-];
 
 /** 분석 엔진 단계 — qugo_be_api lib/survey · organization.report.aggregate 에서 확인한 규칙 */
 const engineSteps = [
@@ -63,32 +54,6 @@ function Head({ title, desc }: { title: string; desc?: string }) {
         <div className="mb-8 max-w-[760px]">
             <h2 className="break-keep text-[2.25rem] font-bold leading-[1.15] tracking-[-0.04em] text-black/95 m:text-[1.75rem]">{title}</h2>
             {desc && <p className="mt-4 break-keep text-[17px] leading-[1.55] text-black/70">{desc}</p>}
-        </div>
-    );
-}
-
-/** 개요 — 남색 판 위 다섯 단계 한 줄, 아래 줄이 반기 주기를 알린다. */
-function Cycle() {
-    return (
-        <div className="overflow-hidden rounded-3xl p-10 text-white m:p-6" style={{ background: C }}>
-            <div className="grid grid-cols-5 m:grid-cols-1 m:gap-8">
-                {flow.map((f, i) => (
-                    <div key={f.label} className="flex flex-col pr-6 m:pr-0">
-                        <div className="flex items-center gap-3">
-                            <span className="text-[44px] font-bold leading-none tracking-[-0.04em] text-white/25">{String(i + 1).padStart(2, "0")}</span>
-                            {i < flow.length - 1 && <span className="h-px flex-1 bg-gradient-to-r from-white/40 to-white/5 m:hidden" />}
-                        </div>
-                        <span
-                            className="mt-5 w-fit rounded-full px-2.5 py-1 text-[12px] font-semibold"
-                            style={f.who === "QUGO" ? { background: A, color: "#fff" } : { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.85)" }}
-                        >
-                            {f.who}
-                        </span>
-                        <h3 className="mt-3 break-keep text-[20px] font-bold tracking-[-0.02em]">{f.label}</h3>
-                        <p className="mt-1 break-keep text-[14px] text-white/60">{f.sub}</p>
-                    </div>
-                ))}
-            </div>
         </div>
     );
 }
@@ -197,14 +162,8 @@ function EngineProcess() {
 export function QugoSections() {
     return (
         <div className="flex w-full flex-col">
-            {/* 개요 */}
-            <div>
-                <Head title="서비스 흐름" />
-                <Cycle />
-            </div>
-
             {/* 기술 */}
-            <div className="pt-28">
+            <div>
                 <Head title="GCP 인프라 아키텍처" />
                 <div className="flex flex-col gap-6">
                     <InfraDemo demo={QUGO_DEMO} />

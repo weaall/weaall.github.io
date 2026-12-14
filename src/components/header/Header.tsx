@@ -10,14 +10,29 @@ import { usePathname } from "next/navigation";
  *  - "포트폴리오"는 노션처럼 화면 폭 메가 메뉴로 펼치고, 내용은 메뉴 버튼과 같은 왼쪽 선에서 시작한다
  */
 
+/**
+ * 메가 메뉴는 가로 로고와 그 밑 작은 한글 설명으로 보인다. 2열이라 순서가 곧 배치다(왼쪽 위부터 가로로).
+ * t 는 대체 텍스트이자 모바일 메뉴 이름, h 는 로고마다 글자 크기가 비슷해 보이게 맞춘 높이다.
+ */
 const PRODUCTS = [
-    { t: "PROVE Lite", d: "자가 설문 심리지표 평가", href: "/portfolio/provelite" },
-    { t: "Minds. NAVI", d: "정신건강 분석평가 의료기기", href: "/portfolio/mindsnavi" },
-    { t: "Minds. NAVI AI", d: "클라우드형 AI 판정 SaMD", href: "/portfolio/mnai" },
-    { t: "CHEEU. Forest N", d: "폐쇄망 설치형 VR 훈련 SaMD", href: "/portfolio/cheeu" },
+    { t: "Minds. NAVI AI", d: "클라우드형 AI 판정 SaMD", logo: "/assets/portfolio/mnai/logo-vertical.png", h: "h-7", href: "/portfolio/mnai" },
+    { t: "Minds. NAVI", d: "정신건강 분석평가 의료기기", logo: "/assets/portfolio/minds-navi/minds-navi-logo-horizontal.png", h: "h-6", href: "/portfolio/mindsnavi" },
+    { t: "CHEEU. Forest N", d: "폐쇄망 설치형 VR 훈련 SaMD", logo: "/assets/portfolio/medsec/cheeu-logo.png", h: "h-11", href: "/portfolio/cheeu" },
+    { t: "PROVE Lite", d: "자가 설문 심리지표 평가", logo: "/assets/portfolio/prove-lite/prove_l_logo.png", h: "h-7", href: "/portfolio/provelite" },
 ];
 
-const PERSONAL = [{ t: "QUGO", d: "기업 마음건강 문진 플랫폼", href: "/portfolio/qugo" }];
+const PERSONAL = [{ t: "QUGO", d: "기업 마음건강 문진 플랫폼", logo: "/assets/qugo-logo.png", h: "h-9", href: "/portfolio/qugo" }];
+
+function LogoLink({ p }: { p: (typeof PRODUCTS)[number] }) {
+    return (
+        <a href={p.href} className="flex flex-col gap-1.5 rounded-lg px-3 py-3 transition-colors hover:bg-black/[0.04]">
+            <span className="flex h-11 items-center">
+                <img className={`${p.h} w-auto max-w-full object-contain object-left`} src={p.logo} alt={p.t} />
+            </span>
+            <span className="text-[13px] text-gray-500">{p.d}</span>
+        </a>
+    );
+}
 
 const FIELDS = [
     { t: "의료기기 사이버보안", href: "/portfolio/medsec" },
@@ -39,20 +54,14 @@ function MegaMenu() {
                     <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">회사 제품</p>
                     <div className="grid grid-cols-2 gap-1">
                         {PRODUCTS.map((p) => (
-                            <a key={p.href} href={p.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/[0.04]">
-                                <span className="text-[20px] font-semibold tracking-[-0.02em] text-black/95">{p.t}</span>
-                                <span className="text-[13px] text-gray-500">{p.d}</span>
-                            </a>
+                            <LogoLink key={p.href} p={p} />
                         ))}
                     </div>
                 </div>
                 <div>
                     <p className="px-3 pb-2 text-[13px] font-medium text-gray-400">개인 프로젝트</p>
                     {PERSONAL.map((p) => (
-                        <a key={p.href} href={p.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/[0.04]">
-                            <span className="text-[20px] font-semibold tracking-[-0.02em] text-black/95">{p.t}</span>
-                            <span className="text-[13px] text-gray-500">{p.d}</span>
-                        </a>
+                        <LogoLink key={p.href} p={p} />
                     ))}
                     <p className="mt-6 px-3 pb-2 text-[13px] font-medium text-gray-400">전문 분야</p>
                     {FIELDS.map((f) => (

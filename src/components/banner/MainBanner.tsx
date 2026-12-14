@@ -110,7 +110,7 @@ export default function MainBanner() {
                     부터 인허가까지
                 </span>
             </h1>
-            <p className="mt-6 max-w-[38rem] break-keep text-[1.25rem] leading-relaxed text-[#5f5e5b] m:mt-4 m:px-2 m:text-[1rem]">
+            <p className="mt-6 break-keep text-[1.25rem] leading-relaxed text-[#5f5e5b] m:mt-4 m:px-2 m:text-[1rem]">
                 화면과 API부터 클라우드 인프라, 보안 설계, 인허가 문서까지.
                 <br />
                 의료기기 소프트웨어를 처음부터 허가까지 만들어 온 풀스택 개발자입니다.
